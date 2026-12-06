@@ -30,6 +30,14 @@ export const ArrowUpRight = (p: IconProps) => (
   </svg>
 );
 
+/** Isometric cube: a CubeSat, used on the CubeTwin demo button. */
+export const CubeIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 2.75 20 7.25v9.5L12 21.25 4 16.75v-9.5L12 2.75Z" />
+    <path d="M4 7.25 12 11.75l8-4.5M12 11.75v9.5" />
+  </svg>
+);
+
 export const ArrowDown = (p: IconProps) => (
   <svg {...base(p)}>
     <path d="M12 5v14M6 13l6 6 6-6" />

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
+import { ArrowRight, ArrowUpRight, CubeIcon } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/ui/primitives";
 import {
   KN_AEAIP,
@@ -35,7 +35,7 @@ const pad2 = (n: number) => String(n).padStart(2, "0");
 /** Geometry is rounded so server and browser render identical attribute values. */
 const rd = (n: number, p = 2) => Math.round(n * 10 ** p) / 10 ** p;
 
-export type SlideLinks = { demoHref: string; contactHref: string };
+export type SlideLinks = { demoHref: string; cubeSatHref: string; contactHref: string };
 
 export function SlideBody({ id, build, links }: { id: KeynoteSlideId; build: number; links: SlideLinks }) {
   switch (id) {
@@ -48,7 +48,7 @@ export function SlideBody({ id, build, links }: { id: KeynoteSlideId; build: num
     case "architecture":
       return <Architecture />;
     case "demo":
-      return <Demo href={links.demoHref} />;
+      return <Demo href={links.demoHref} cubeSatHref={links.cubeSatHref} />;
     case "thanks":
       return <Thanks contactHref={links.contactHref} />;
   }
@@ -757,7 +757,7 @@ function Convergence() {
   );
 }
 
-function Demo({ href }: { href: string }) {
+function Demo({ href, cubeSatHref }: { href: string; cubeSatHref: string }) {
   return (
     <div className="kn-frame kn-demo">
       <Convergence />
@@ -779,18 +779,33 @@ function Demo({ href }: { href: string }) {
           ))}
         </ol>
         <div className="kn-in kn-demo-cta" style={d(1250)}>
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary kn-btn-lg"
-            data-ga-label="Launch Live Demo"
-            {...gaAttrs("aeaip_demo_open")}
-          >
-            {KN_DEMO.cta}
-            <ArrowUpRight size={20} />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          <div className="kn-demo-actions">
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary kn-btn-lg"
+              data-ga-label="Launch Live Demo"
+              {...gaAttrs("aeaip_demo_open")}
+            >
+              {KN_DEMO.cta}
+              <ArrowUpRight size={20} />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href={cubeSatHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-demo kn-btn-lg"
+              data-ga-label="CubeSat Demo"
+              {...gaAttrs("cubetwin_demo_open", { source_location: "keynote" })}
+            >
+              <CubeIcon size={20} className="demo-cube shrink-0" />
+              {KN_DEMO.cubeSatCta}
+              <ArrowUpRight size={20} className="arrow shrink-0" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
           <p className="kn-tag">{KN_DEMO.note}</p>
         </div>
       </div>

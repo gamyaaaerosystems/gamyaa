@@ -58,7 +58,8 @@ export type AnalyticsEventName =
   | "contact_intent_select"
   | "division_card_click"
   | "login_click"
-  | "keynote_open";
+  | "keynote_open"
+  | "cubetwin_demo_open";
 
 export const ANALYTICS_EVENTS: ReadonlySet<string> = new Set<AnalyticsEventName>([
   "nav_click",
@@ -108,6 +109,7 @@ export const ANALYTICS_EVENTS: ReadonlySet<string> = new Set<AnalyticsEventName>
   "division_card_click",
   "login_click",
   "keynote_open",
+  "cubetwin_demo_open",
 ]);
 
 /** Parameters that may ever be sent. Anything else is dropped. */

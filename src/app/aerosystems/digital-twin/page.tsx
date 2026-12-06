@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CtaBand, FaqSection, internalContact, PageHero } from "@/components/sections/shared";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { ArrowUpRight, CubeIcon } from "@/components/ui/icons";
 import {
   ArrowLink,
   BulletList,
@@ -160,12 +161,22 @@ export default function DigitalTwinPage() {
         title="Digital Twin"
         lede="Aerospace, defence and space-specific digital twins (physics-based, mathematical-model and data-driven) that predict how a configuration will behave, and stay traceable to the requirements, configuration and test evidence behind every prediction."
       >
-        <div className="mt-10 flex flex-col gap-3 xs:flex-row">
+        <div className="mt-10 flex flex-col gap-3 xs:flex-row xs:flex-wrap">
           <ButtonLink href={CONTACT_HREF} label="Discuss a digital twin">
             Discuss a digital twin
           </ButtonLink>
           <ButtonLink href={aero("/research")} variant="secondary" label="Engineering assurance research">
             Engineering assurance research
+          </ButtonLink>
+          <ButtonLink
+            href={EXTERNAL.cubeTwin}
+            variant="demo"
+            label="CubeTwin Demo"
+            ga={{ event: "cubetwin_demo_open", params: { source_location: "digital_twin_hero" } }}
+          >
+            <CubeIcon size={18} className="demo-cube shrink-0" />
+            CubeTwin Demo
+            <ArrowUpRight size={16} className="arrow shrink-0" />
           </ButtonLink>
         </div>
       </PageHero>

@@ -122,6 +122,8 @@ export const EXTERNAL = {
   rocketEngine3dAdvanced: "https://aerospace.gamyaa.in/space/rocket-engine-digital-twin-advanced",
   rocketEngine3d: "https://aerospace.gamyaa.in/space/rocket-engine-digital-twin",
   uflight3d: "https://aerospace.gamyaa.in/aerospace/uflight-3d",
+  /** CubeTwin: interactive spacecraft engineering and digital twin research laboratory (CubeSat). */
+  cubeTwin: "https://cubetwin.gamyaa.in/",
   /** Official GAMYAA login entry point. Authentication happens there, never on this site. */
   login: "https://login.gamyaa.in/",
 } as const;

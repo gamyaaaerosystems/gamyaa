@@ -207,7 +207,8 @@ export function ButtonLink({
 }: {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary";
+  /** "demo" is the premium CTA for an interactive demo; see .btn-demo in globals.css. */
+  variant?: "primary" | "secondary" | "demo";
   className?: string;
   ga?: GA;
   label?: string;
@@ -215,7 +216,7 @@ export function ButtonLink({
   return (
     <SmartLink
       href={href}
-      className={cn("btn", variant === "primary" ? "btn-primary" : "btn-secondary", className)}
+      className={cn("btn", `btn-${variant}`, className)}
       ga={ga}
       label={label}
     >

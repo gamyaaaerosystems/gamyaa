@@ -109,6 +109,8 @@ export const KN_DEMO = {
   secondary: "Engineering Assurance in Action.",
   points: ["Trace a Requirement", "Inspect the Evidence", "Understand Readiness"],
   cta: "Launch Live Demo",
+  /** Second demo on the slide: CubeTwin, the CubeSat digital twin laboratory. */
+  cubeSatCta: "CubeSat Demo",
   note: "Concept demonstration · fictitious data · opens in a new tab",
 } as const;
 

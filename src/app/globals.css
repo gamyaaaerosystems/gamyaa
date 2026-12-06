@@ -500,6 +500,51 @@
   .btn-secondary:hover {
     border-color: var(--ink);
   }
+  /*
+   * Premium demo CTA (CubeTwin): deep-space navy in both themes, a light-blue edge, and on
+   * hover a soft glow and a single sheen. The orbiting edge light is added below, motion allowed.
+   */
+  .btn-demo {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid transparent;
+    color: #ffffff;
+    font-weight: 600;
+    background:
+      linear-gradient(135deg, #01223e 0%, #0b2d52 55%, #163f6f 100%) padding-box,
+      linear-gradient(135deg, #a9d4f5, #1f4e85 55%, #a9d4f5) border-box;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 10px 28px -14px rgb(1 34 62 / 0.75);
+    transition:
+      box-shadow 220ms ease,
+      transform 220ms ease;
+  }
+  .btn-demo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 30%, rgb(169 212 245 / 0.22) 50%, transparent 70%);
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+  .btn-demo:hover {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 0 0 3px rgb(169 212 245 / 0.14),
+      0 14px 34px -12px rgb(31 78 133 / 0.85);
+  }
+  .btn-demo .demo-cube {
+    color: #a9d4f5;
+  }
+  .btn-demo .arrow {
+    transition: transform 180ms ease;
+  }
+  .btn-demo:hover .arrow {
+    transform: translate(2px, -2px);
+  }
   .link-arrow {
     display: inline-flex;
     align-items: center;
@@ -633,6 +678,28 @@
   .anim-evidence {
     stroke-dasharray: 4 8;
     animation: gx-pulse-path 1.2s linear infinite;
+  }
+  /* CubeTwin demo button: a light orbits its edge; one sheen crosses it on hover. */
+  .btn-demo {
+    background:
+      linear-gradient(135deg, #01223e 0%, #0b2d52 55%, #163f6f 100%) padding-box,
+      conic-gradient(
+          from var(--gx-angle),
+          rgb(169 212 245 / 0.3) 0deg,
+          #a9d4f5 50deg,
+          rgb(169 212 245 / 0.3) 100deg 180deg,
+          #a9d4f5 230deg,
+          rgb(169 212 245 / 0.3) 280deg
+        )
+        border-box;
+    animation: gx-orbit 4.5s linear infinite;
+  }
+  .btn-demo:hover {
+    transform: translateY(-1px);
+  }
+  .btn-demo:hover::after {
+    transform: translateX(110%);
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   /* Digital Twin banner: a light runs around the frame only; the image never moves. */
   .twin-frame {

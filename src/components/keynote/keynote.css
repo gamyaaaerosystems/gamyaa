@@ -1321,6 +1321,18 @@ body:has([data-keynote]) > :is(header, footer, a.sr-only-focusable) {
     gap: calc(var(--u) * 1.2);
     margin-top: calc(var(--u) * 4);
   }
+  /* The two demo buttons share one width: side by side in landscape, stacked in portrait. */
+  .kn-demo-actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: calc(var(--u) * 1.2);
+  }
+  @media (orientation: portrait) {
+    .kn-demo-actions {
+      grid-auto-flow: row;
+    }
+  }
   .gx-keynote .kn-btn-lg {
     min-height: clamp(2.75rem, calc(var(--u) * 3.8), 4.25rem);
     padding-inline: clamp(1.125rem, calc(var(--u) * 2.2), 2.5rem);

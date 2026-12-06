@@ -2,7 +2,7 @@ import { Keynote } from "@/components/keynote/keynote";
 import { internalContact } from "@/components/sections/shared";
 import { AEAIP_DEMO_HREF } from "@/content/aeaip";
 import { pageMetadata } from "@/lib/seo";
-import { aero } from "@/lib/site";
+import { aero, EXTERNAL } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Keynote — Engineering Confidence. Mission Readiness. | Gamyaa AeroSystems",
@@ -20,6 +20,7 @@ export default function KeynotePage() {
     <Keynote
       homeHref={aero("/")}
       demoHref={AEAIP_DEMO_HREF}
+      cubeSatHref={EXTERNAL.cubeTwin}
       contactHref={internalContact("assurance-problem")}
     />
   );
