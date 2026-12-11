@@ -1,6 +1,6 @@
 # GAMYAA
 
-> GAMYAA builds and supports engineering technologies across aerospace, defence, space, aircraft health monitoring, manufacturing intelligence and deep tech. Its aerospace business, Gamyaa Aero Systems (GAMYAA Aero Systems Private Limited, Bangalore, India), builds Engineering Assurance Intelligence and digital twins for defence, aerospace and space programmes. Gamyaa Space Engineering advances space education, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.
+> GAMYAA builds and supports engineering technologies across aerospace, defence, space, aircraft health monitoring, manufacturing intelligence and deep tech. Its aerospace business, Gamyaa Aero Systems (GAMYAA Aero Systems Private Limited, Bangalore, India), builds Engineering Assurance Intelligence and digital twins for defence, aerospace and space programmes. Gamyaa Space Engineering advances space research, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.
 
 Every capability on the site carries a maturity status (Research, Research & Architecture, In Development, Planned). Items marked research or planned are not released products.
 
@@ -19,8 +19,8 @@ Every capability on the site carries a maturity status (Research, Research & Arc
 
 ## Gamyaa Space Engineering
 
-- [Gamyaa Space Engineering](https://gamyaa.in/#space-engineering): Engineering the Next Frontier. Space education, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.
-- [Space Education](https://aerospace.gamyaa.in/space): Space science, satellite systems, human spaceflight, rocket engineering and next-generation space technologies.
+- [Gamyaa Space Engineering](https://gamyaa.in/#space-engineering): Engineering the Next Frontier. Space research, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.
+- [Space Research](https://aerospace.gamyaa.in/space): Space science, satellite systems, human spaceflight, rocket engineering and next-generation space technologies.
 - [CubeTwin](https://cubetwin.gamyaa.in/): Physics, mathematics and data-driven digital twins for satellite systems, subsystem engineering, simulation and mission research.
 - [Aerospace AI & Cybersecurity](https://aerospace.gamyaa.in/aerospace): Artificial intelligence, cybersecurity, digital twins and intelligent engineering technologies for secure and resilient aerospace systems.
 

@@ -113,7 +113,7 @@ export function spaceEngineeringLd() {
       "Satellite systems engineering",
       "Spacecraft subsystem engineering",
       "Digital twins for satellites",
-      "Space education",
+      "Space research",
       "Aerospace artificial intelligence",
       "Aerospace cybersecurity",
     ],

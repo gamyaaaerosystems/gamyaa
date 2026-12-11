@@ -6,7 +6,7 @@ Date: 11 December 2026 · Scope: the GAMYAA corporate homepage (`/`), its header
 
 - **Homepage division order is now** 01 Gamyaa AeroSystems → 02 Gamyaa Space Engineering → 03 UFlight™ → 04 Gamyaa Ventures. EV Society™ Initiatives stays below the divisions.
 - **The three platform links open in a new tab** with `target="_blank"` and `rel="noopener noreferrer"`, and each one has screen-reader text that names the destination and says it opens in a new tab. All three returned HTTP 200 when checked:
-  - Explore Space Education → `https://aerospace.gamyaa.in/space`
+  - Explore Space Research → `https://aerospace.gamyaa.in/space`
   - Explore CubeTwin → `https://cubetwin.gamyaa.in/`
   - Explore Aerospace → `https://aerospace.gamyaa.in/aerospace`
 - **No new dependencies.** The card's visual is an inline SVG line drawing in the same style as the other division cards.
@@ -30,9 +30,9 @@ Date: 11 December 2026 · Scope: the GAMYAA corporate homepage (`/`), its header
 
 - Label: `02` · `DIVISION`
 - Title: **Gamyaa Space Engineering** · Tagline: **Engineering the Next Frontier.**
-- Description: "Advancing space education, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems."
-- Keywords: Space Engineering · Satellite Systems · Digital Twin · Space Education · Aerospace AI · Cybersecurity
-- Verticals: Space Education, Satellite Engineering & Digital Twin, Aerospace AI & Cybersecurity, each with its description and CTA as briefed.
+- Description: "Advancing space research, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems."
+- Keywords: Space Engineering · Satellite Systems · Digital Twin · Space Research · Aerospace AI · Cybersecurity
+- Verticals: Space Research, Satellite Engineering & Digital Twin, Aerospace AI & Cybersecurity, each with its description and CTA as briefed.
 
 Anchor: `/#space-engineering`, used by the header, the mobile menu and the footer. It works from other pages, and the section lands below the sticky header.
 

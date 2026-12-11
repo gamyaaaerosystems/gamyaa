@@ -12,17 +12,17 @@ export const SPACE_ENGINEERING = {
   title: BRAND.spaceEngineering,
   tagline: "Engineering the Next Frontier.",
   description:
-    "Advancing space education, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.",
-  keywords: ["Space Engineering", "Satellite Systems", "Digital Twin", "Space Education", "Aerospace AI", "Cybersecurity"],
+    "Advancing space research, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.",
+  keywords: ["Space Engineering", "Satellite Systems", "Digital Twin", "Space Research", "Aerospace AI", "Cybersecurity"],
   verticals: [
     {
-      key: "space_education",
-      title: "Space Education",
+      key: "space_research",
+      title: "Space Research",
       body: "Explore space science, satellite systems, human spaceflight, rocket engineering and next-generation space technologies.",
-      cta: "Explore Space Education",
+      cta: "Explore Space Research",
       href: EXTERNAL.gamyaaSpace,
       /** Completes the link text for screen readers. */
-      srContext: "the Gamyaa space education platform",
+      srContext: "the Gamyaa space research platform",
     },
     {
       key: "satellite_digital_twin",
