@@ -9,22 +9,20 @@ Date: 11 December 2026 · Scope: the GAMYAA corporate homepage (`/`), its header
   - Explore Space Education → `https://aerospace.gamyaa.in/space`
   - Explore CubeTwin → `https://cubetwin.gamyaa.in/`
   - Explore Aerospace → `https://aerospace.gamyaa.in/aerospace`
-- **No new dependencies.** The satellite is a small WebGL2 renderer written for this card (about 8 KB gzipped, loaded only when the card nears the viewport), with a server-rendered SVG still as the fallback.
+- **No new dependencies.** The card's visual is an inline SVG line drawing in the same style as the other division cards.
 - **Other pages, the AeroSystems site, authentication, business logic and branding are unchanged.** The hero is unchanged.
 
 ## 1. Files changed
 
 | File | Change |
 |---|---|
-| `src/app/(gamyaa)/page.tsx` | Four divisions in the new order; new Space Engineering card with three verticals; shared card markup (AeroSystems and Ventures now use one `LinkDivisionCard`, numbered 01 and 04; UFlight renumbered 03). Every division title is an `h3` and each vertical an `h4`. Meta description mentions space engineering. Space Engineering JSON-LD added. |
+| `src/app/(gamyaa)/page.tsx` | Four divisions in the new order; new Space Engineering card with three verticals and its `SpaceGlyph` line drawing; shared card markup (AeroSystems and Ventures now use one `LinkDivisionCard`, numbered 01 and 04; UFlight renumbered 03). Every division title is an `h3` and each vertical an `h4`. Meta description mentions space engineering. Space Engineering JSON-LD added. |
 | `src/content/space-engineering.ts` *(new)* | Copy, keywords, verticals and links for the division, in one place |
-| `src/components/space/*` *(new)* | `space-visual.tsx` (orbit line-art backdrop), `satellite-stage.tsx` (lazy loading and crossfade), `satellite-model.ts` (geometry and camera shared by both renderers), `satellite-gl.ts` (WebGL2 renderer), `satellite-still.tsx` (SVG still) |
 | `src/content/navigation.ts` | Header and mobile menu: AeroSystems, **Space Engineering**, Ventures, Contact. UFlight™ stays out of the header, as before. |
 | `src/components/site/footer.tsx` | Businesses column: Gamyaa AeroSystems, **Gamyaa Space Engineering**, UFlight™ ↗, Gamyaa Ventures (the homepage order) |
 | `src/lib/seo.ts` | `spaceEngineeringLd()`: an Organization (`#space-engineering`) with GAMYAA as `parentOrganization`, the three platforms as `subjectOf`, and the keywords as `knowsAbout`. GAMYAA lists it as a `department`. |
 | `src/lib/analytics.ts` | `view_space_engineering` event; `space_engineering` added to the allowed `division` values |
 | `src/lib/site.ts` | `BRAND.spaceEngineering` (the three platform URLs were already in `EXTERNAL`) |
-| `src/app/globals.css` | `--gx-scene` variable (light or dark), which the renderer uses to pick its lighting for the current theme |
 | `src/app/sitemap.ts` | Homepage `lastmod` set to 2026-12-11 |
 | `public/llms.txt` | Space Engineering section with the three platforms |
 
@@ -40,25 +38,20 @@ Anchor: `/#space-engineering`, used by the header, the mobile menu and the foote
 
 ## 3. Layout
 
-- **Desktop and laptop (≥ 1024 px):** text on the left half and the satellite on the right half, with the three verticals in a row of three columns divided by rules.
-- **Tablet (768–1023 px):** text on the left and the satellite on the right, with the verticals stacked.
+The card uses the same row as Divisions 01 and 04: text in 7 of 12 columns and the drawing in 5, capped at 22 rem and aligned right (17 rem on phones).
+
+- **Desktop and laptop (≥ 1024 px):** text on the left and the drawing on the right, with the three verticals in a row of three columns divided by rules.
+- **Tablet (768–1023 px):** text on the left and the drawing on the right, with the verticals stacked.
 - **Mobile (< 768 px):** as on the other cards, the label row comes first, then the visual, then the text and the stacked verticals. There is no horizontal scroll at 390 px.
 
 ## 4. Satellite visual
 
-A three-axis-stabilised communications satellite: aluminium bus with gold and silver multi-layer insulation, mirror-tile radiators on the ±X faces, two-panel solar wings with individual cells, busbars and frames on carbon yokes, a high-gain dish with feed and subreflector, star trackers, a TT&C antenna, an Earth-deck instrument and thrusters. Behind it are a faint Earth limb, atmosphere and orbit track drawn as line art.
+At the owner's request, a line drawing in the visual language of the AeroSystems card (`AeroGlyph`), in place of the 3D render first built. The 3D renderer is in commit `f968c8f` if it is wanted again.
 
-- **Motion:** a slow yaw sweep (56 s), with gentle pitch and roll on other periods so the motion never visibly repeats. Time-based stepping capped at 60 fps. No flicker: specular anti-aliasing, MSAA, dithering, and a sun direction chosen so the panel glint is a soft sheen rather than a white-out.
-- **Lighting:** physically based (GGX) with tone mapping. The dark theme uses sunlight, a cool rim light and blue earthshine; the light theme uses a neutral studio. The renderer follows Light, Dark and System, including a live change of the operating-system setting.
-- **Fallback:** a server-rendered SVG still of the same model and camera pose. It paints first. The WebGL render fades in over it (900 ms), and the still then fades out beneath it. The still remains on its own when WebGL2 is unavailable or software-rendered, when Save-Data is on, when the renderer fails, or when the WebGL context is lost.
-- **Performance and lifecycle:**
-  - The renderer is loaded only when the card is within 320 px of the viewport.
-  - It draws only while on screen and the tab is visible. Measured: 0 frames per second once scrolled away.
-  - The device pixel ratio is capped at 2.
-  - Reduced motion and low-end devices (≤ 2 cores or ≤ 2 GB memory) get one still frame. Measured: 1 frame for the fade-in, then none.
-  - A watchdog stops the animation if the device averages over 50 ms per frame. It measures again on the next two visits to the section, so a slow page load does not stop the animation for the whole visit.
-  - Unmounting frees GPU memory and removes the canvas, which matters because Next 16 keeps left routes mounted.
-- **Accessibility:** the visual is `aria-hidden` and `pointer-events: none`, and it never overlaps text or CTAs. All content works with animation off.
+- **Content:** a satellite on its orbit above the Earth's limb and dotted atmosphere. It has a bus, two-panel solar wings with cells, an Earth-facing dish and a TT&C antenna, and it sits along the orbit's tangent. The orbit already flown is solid; the orbit still to fly is dashed, with Evidence Line nodes on it. A dashed downlink runs from the dish to a ground station on the limb. Stars are faint dots.
+- **Style:** the same 240 × 120 frame, stroke weights, `--accent` line colour, `--surface` fills and `text-line-strong` secondary lines as the other division drawings. It follows Light, Dark and System through those tokens.
+- **Motion:** the flown orbit draws in once with the site's existing `anim-draw` animation, as the AeroSystems trajectory does. There is no loop or script.
+- **Accessibility:** the drawing is `aria-hidden` and sits beside the text, never over it.
 
 ## 5. Validation
 
@@ -77,4 +70,4 @@ A three-axis-stabilised communications satellite: aluminium bus with gold and si
 | Navigation | Header link, mobile menu (the menu closes on tap and the section lands below the header), footer link from `/ventures`, header link from `/contact` |
 | Console | No errors on the production build |
 
-**Not verified here:** real frame rate. The browser used for testing ran as a background page, which throttles animation frames, so smoothness was judged visually in development rather than measured. Safari, Firefox and physical iOS and Android devices were not tested. The code uses only WebGL2 and standard DOM APIs available in current Safari (15+), Firefox, Chrome and Edge, and any browser without WebGL2 shows the SVG still.
+**Not verified here:** Safari, Firefox and physical iOS and Android devices. The drawing is plain inline SVG, which renders the same in all current browsers.

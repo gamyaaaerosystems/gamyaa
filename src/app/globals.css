@@ -65,9 +65,6 @@
   --gx-sel-lit: #a9d4f5;
   --gx-sel-shade: #1f4e85;
   --gx-edge: rgb(13 16 19 / 0.35);
-
-  /* Lighting set used by the Space Engineering satellite renderer (light | dark). */
-  --gx-scene: light;
 }
 
 /* Dark theme: "midnight", a blue-black page with cards and accent bands as lighter steps
@@ -113,7 +110,6 @@
     --gx-sel-lit: #d4ecff;
     --gx-sel-shade: #2d5f96;
     --gx-edge: rgb(236 238 240 / 0.28);
-    --gx-scene: dark;
   }
 }
 
@@ -159,7 +155,6 @@
   --gx-sel-lit: #d4ecff;
   --gx-sel-shade: #2d5f96;
   --gx-edge: rgb(236 238 240 / 0.28);
-  --gx-scene: dark;
 }
 
 @theme inline {

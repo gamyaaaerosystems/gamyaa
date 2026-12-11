@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { JSX } from "react";
 import { LogoMark, LogoWord } from "@/components/brand/logo";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
-import { SpaceEngineeringVisual } from "@/components/space/space-visual";
 import { Container, JsonLd, KeywordLine, SmartLink } from "@/components/ui/primitives";
 import { SPACE_ENGINEERING } from "@/content/space-engineering";
 import { gaAttrs, type AnalyticsEventName } from "@/lib/analytics";
@@ -50,6 +49,48 @@ function AeroGlyph() {
         <rect x="181" y="26.5" width="16" height="7" />
         <rect x="215" y="26.5" width="16" height="7" />
         <path d="M197 30h4M211 30h4M186.3 26.5v7M191.7 26.5v7M220.3 26.5v7M225.7 26.5v7M206 25v-5M202 19.5q4 3 8 0" />
+      </g>
+    </svg>
+  );
+}
+
+function SpaceGlyph() {
+  // A satellite in orbit above the Earth's limb, in the same line art as AeroGlyph: the
+  // orbit flown (solid) and still to fly (dashed) with Evidence Line nodes on it, and the
+  // downlink carrying the satellite's telemetry to a ground station.
+  return (
+    <svg viewBox="0 0 240 120" aria-hidden className="h-auto w-full text-line-strong" fill="none">
+      {[[14, 26], [40, 12], [92, 8], [200, 12], [226, 72], [66, 74]].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="0.9" fill="currentColor" />
+      ))}
+      {/* Earth's limb and atmosphere */}
+      <path d="M0 112Q120 84 240 112" stroke="currentColor" />
+      <path d="M0 104Q120 76 240 104" stroke="currentColor" strokeDasharray="1 4" />
+      {/* Ground station: dish on a pedestal, facing the satellite */}
+      <path d="M145 94Q152.6 95.8 153 88ZM151 93.6V99M147.5 99h7" stroke="currentColor" />
+      {/* Downlink */}
+      <path d="M114.2 46.5L146.6 87.8" stroke="var(--accent)" strokeDasharray="1.5 3" opacity="0.7" />
+      {/* Orbit, split at the satellite (t = 0.5 of one cubic): flown, then still to fly */}
+      <path d="M2 74C26 52 68 37 112.5 32" stroke="var(--accent)" strokeWidth="1.2" className="anim-draw" style={{ ["--gx-len" as string]: 122 }} />
+      <path d="M112.5 32C157 27 204 32 238 50" stroke="var(--accent)" strokeWidth="1.2" strokeDasharray="2 3" opacity="0.7" />
+      {[[49.6, 46.6], [179.2, 32.4]].map(([x, y]) => (
+        <circle key={`n-${x}`} cx={x} cy={y} r="2.5" fill="var(--surface)" stroke="var(--accent)" />
+      ))}
+      {/* Satellite along the orbit's tangent: bus, two-panel solar wings with cells,
+          Earth-facing dish and TT&C antenna */}
+      <g transform="translate(112.5 32) rotate(-6.4)" stroke="var(--accent)" fill="var(--surface)">
+        <path d="M-11 0H-7M7 0H11M-26 0H-24M24 0H26" />
+        <rect x="-39" y="-4.5" width="13" height="9" />
+        <rect x="-24" y="-4.5" width="13" height="9" />
+        <rect x="11" y="-4.5" width="13" height="9" />
+        <rect x="26" y="-4.5" width="13" height="9" />
+        <path
+          d="M-34.7-4.5v9M-30.3-4.5v9M-19.7-4.5v9M-15.3-4.5v9M15.3-4.5v9M19.7-4.5v9M30.3-4.5v9M34.7-4.5v9M-39 0h13M-24 0h13M11 0h13M26 0h13"
+          strokeWidth="0.6"
+        />
+        <rect x="-7" y="-6" width="14" height="12" />
+        <path d="M0 6V9.6M-6 13Q0 6.5 6 13ZM0-6V-9.8" />
+        <circle cx="0" cy="-11" r="1.2" />
       </g>
     </svg>
   );
@@ -220,7 +261,7 @@ function LinkDivisionCard({ d }: { d: LinkDivision }) {
 
 /**
  * Division 02. Three destinations (GAMYAA's own space platforms), so the card is not a
- * link; each vertical has its own CTA, opening in a new tab. The satellite is decorative.
+ * link; each vertical has its own CTA, opening in a new tab.
  */
 function SpaceEngineeringCard() {
   const s = SPACE_ENGINEERING;
@@ -228,10 +269,10 @@ function SpaceEngineeringCard() {
     <div className="card ticks flex h-full flex-col p-6 sm:p-10">
       <DivisionLabel n={s.n} />
       <div className="mt-8 grid gap-8 sm:mt-10 md:grid-cols-12 md:items-center md:gap-10">
-        <div className="w-full max-w-[26rem] md:order-last md:col-span-6 md:max-w-none">
-          <SpaceEngineeringVisual />
+        <div className="w-full max-w-[17rem] md:order-last md:col-span-5 md:max-w-[22rem] md:justify-self-end">
+          <SpaceGlyph />
         </div>
-        <div className="flex flex-col md:col-span-6">
+        <div className="flex flex-col md:col-span-7">
           <h3 className={titleClass}>{s.title}</h3>
           <p className={subtitleClass}>{s.tagline}</p>
           <p className={bodyClass}>{s.description}</p>
