@@ -3,7 +3,7 @@ import { LogoMark, LogoWord } from "@/components/brand/logo";
 import { cn } from "@/lib/cn";
 
 /**
- * The Gamyaa AeroSystems header lockup (mark + wordmark + "AeroSystems"), built from
+ * The Gamyaa Aero Systems header lockup (mark + wordmark + "Aero Systems"), built from
  * the same logo symbols as the site header. Sizes are in em, so `font-size: 10px`
  * reproduces the header exactly and any other size scales it proportionally.
  */
@@ -28,7 +28,7 @@ export function KeynoteLockup({
       <LogoMark className="kn-lockup-mark" />
       <span className="kn-lockup-text">
         <LogoWord className="kn-lockup-word" />
-        <span className="kn-lockup-label">AeroSystems</span>
+        <span className="kn-lockup-label">Aero Systems</span>
       </span>
     </span>
   );

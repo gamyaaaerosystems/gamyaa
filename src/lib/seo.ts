@@ -65,13 +65,13 @@ export function pageMetadata({
 /* ------------------------------------------------------------ JSON-LD */
 
 export const AERO_OG_ALT =
-  "Gamyaa AeroSystems — Engineering Assurance Intelligence for Defence, Aerospace and Space";
+  "Gamyaa Aero Systems — Engineering Assurance Intelligence for Defence, Aerospace and Space";
 export const AEAIP_OG_ALT =
   "AEAIP™ — Aerospace Engineering Assurance Intelligence Platform. Requirement → Configuration → Evidence → Verification → Readiness.";
 
 /** Company-level category (positioning, not a product name). Use sparingly. */
 export const ENGINEERING_ASSURANCE_DEFINITION =
-  "Gamyaa AeroSystems builds Engineering Assurance Intelligence for defence, aerospace and space programmes — connecting requirements, configuration, evidence, verification and readiness decisions, with human authority at every approval.";
+  "Gamyaa Aero Systems builds Engineering Assurance Intelligence for defence, aerospace and space programmes — connecting requirements, configuration, evidence, verification and readiness decisions, with human authority at every approval.";
 
 export const ORG_ID = `${PRIMARY_ORIGIN}/#organization`;
 export const AERO_ORG_ID = `${absoluteUrl(aero())}#organization`;

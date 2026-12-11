@@ -1,12 +1,12 @@
 # GAMYAA
 
-> GAMYAA builds and supports engineering technologies across aerospace, defence, space, aircraft health monitoring, manufacturing intelligence and deep tech. Its aerospace business, Gamyaa AeroSystems (GAMYAA Aero Systems Private Limited, Bangalore, India), builds Engineering Assurance Intelligence and digital twins for defence, aerospace and space programmes. Gamyaa Space Engineering advances space education, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.
+> GAMYAA builds and supports engineering technologies across aerospace, defence, space, aircraft health monitoring, manufacturing intelligence and deep tech. Its aerospace business, Gamyaa Aero Systems (GAMYAA Aero Systems Private Limited, Bangalore, India), builds Engineering Assurance Intelligence and digital twins for defence, aerospace and space programmes. Gamyaa Space Engineering advances space education, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.
 
 Every capability on the site carries a maturity status (Research, Research & Architecture, In Development, Planned). Items marked research or planned are not released products.
 
-## Gamyaa AeroSystems
+## Gamyaa Aero Systems
 
-- [Gamyaa AeroSystems](https://gamyaa.in/aerosystems): Engineering Assurance Intelligence for defence, aerospace and space: AEAIP™, with DAQIP™ for manufacturing and AirCert AI™ for certification assurance.
+- [Gamyaa Aero Systems](https://gamyaa.in/aerosystems): Engineering Assurance Intelligence for defence, aerospace and space: AEAIP™, with DAQIP™ for manufacturing and AirCert AI™ for certification assurance.
 - [Digital Twin](https://gamyaa.in/aerosystems/digital-twin): Physics-based, mathematical-model and data-driven digital twins for aircraft, defence platforms, satellites and launch vehicles, each traceable to the requirements, configuration and test evidence behind its predictions. Status: Research.
 - [AEAIP™](https://gamyaa.in/aerosystems/aeaip): Aerospace Engineering Assurance Intelligence Platform connecting requirements, configuration, evidence, verification and readiness, starting with satellites and spacecraft. Status: Research & Architecture.
 - [DAQIP™](https://gamyaa.in/aerosystems/daqip): Defence Aerospace Quality Intelligence Platform for drawings, First Article Inspection (AS9102), inspection, supplier quality and manufacturing evidence. Status: In Development.

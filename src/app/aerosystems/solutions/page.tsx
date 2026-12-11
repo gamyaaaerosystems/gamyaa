@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 import { aero } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Solutions — FAI, Inspection, Supplier Quality & Airworthiness | Gamyaa AeroSystems",
+  title: "Solutions — FAI, Inspection, Supplier Quality & Airworthiness | Gamyaa Aero Systems",
   description:
     "Aerospace and defence assurance solutions: drawing intelligence, First Article Inspection, inspection, manufacturing and supplier quality, airworthiness, certification evidence and engineering assurance.",
   href: aero("/solutions"),
@@ -21,7 +21,7 @@ export default function SolutionsPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "Solutions", href: aero("/solutions") },
             ]}
           />

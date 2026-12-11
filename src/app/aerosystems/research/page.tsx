@@ -6,9 +6,9 @@ import { pageMetadata } from "@/lib/seo";
 import { aero, EXTERNAL } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Engineering Assurance Research | Gamyaa AeroSystems",
+  title: "Engineering Assurance Research | Gamyaa Aero Systems",
   description:
-    "Engineering assurance research at Gamyaa AeroSystems: evidence graph, verification, configuration, review readiness, manufacturing, certification and cross-cutting assurance, each with its maturity.",
+    "Engineering assurance research at Gamyaa Aero Systems: evidence graph, verification, configuration, review readiness, manufacturing, certification and cross-cutting assurance, each with its maturity.",
   href: aero("/research"),
 });
 
@@ -132,7 +132,7 @@ export default function ResearchPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "Research", href: aero("/research") },
             ]}
           />

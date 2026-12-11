@@ -12,7 +12,7 @@ import type { Status } from "@/content/status";
 import { pageMetadata, webPageLd } from "@/lib/seo";
 import { aero } from "@/lib/site";
 
-const TITLE = "AEAIP™ Strategy — Vision, Business Model & Roadmap | Gamyaa AeroSystems";
+const TITLE = "AEAIP™ Strategy — Vision, Business Model & Roadmap | Gamyaa Aero Systems";
 const DESCRIPTION =
   "The AEAIP™ strategy for leadership, partners and investors: vision, problem, customer, value, why now, Business Model Canvas, differentiation, entry market and a maturity-based roadmap.";
 
@@ -147,7 +147,7 @@ export default function StrategyPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "AEAIP™", href: AEAIP_HREF },
               { name: "Strategy", href: AEAIP_STRATEGY_HREF },
             ]}
@@ -438,7 +438,7 @@ export default function StrategyPage() {
       <section aria-label="About this page" className="pb-12">
         <Container>
           <p className="text-sm text-muted">
-            GAMYAA AeroSystems — Engineering Assurance Research · Designed by{" "}
+            GAMYAA Aero Systems — Engineering Assurance Research · Designed by{" "}
             <DesignerLink location="strategy_page" className="text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-ink" />{" "}
             · Last reviewed <time dateTime={AEAIP_REVIEWED.iso}>{AEAIP_REVIEWED.display}</time>
           </p>

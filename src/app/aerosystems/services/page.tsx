@@ -6,7 +6,7 @@ import { pageMetadata, serviceLd } from "@/lib/seo";
 import { aero } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Engineering & Consulting Services | Gamyaa AeroSystems",
+  title: "Engineering & Consulting Services | Gamyaa Aero Systems",
   description:
     "Services that help teams adopt GAMYAA platforms: engineering assurance advisory, FAI / AS9102 digitalisation, certification and evidence engineering, and engineering cybersecurity.",
   href: aero("/services"),
@@ -20,7 +20,7 @@ export default function ServicesPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "Services", href: aero("/services") },
             ]}
           />

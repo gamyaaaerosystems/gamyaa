@@ -30,7 +30,7 @@ export function SolutionBreadcrumbs({ s }: { s: Solution }) {
   return (
     <Breadcrumbs
       items={[
-        { name: "Gamyaa AeroSystems", href: aero("/") },
+        { name: "Gamyaa Aero Systems", href: aero("/") },
         { name: "Solutions", href: aero("/solutions") },
         { name: s.label, href: aero(`/solutions/${s.slug}`) },
       ]}

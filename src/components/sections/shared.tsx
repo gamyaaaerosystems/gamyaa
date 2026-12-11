@@ -53,7 +53,7 @@ export function LeadershipSection({ id }: { id?: string }) {
     <Section id={id} labelledBy="leadership-title" section="leadership">
       <Container className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHeader eyebrow="Gamyaa AeroSystems" id="leadership-title" title="Leadership" />
+          <SectionHeader eyebrow="Gamyaa Aero Systems" id="leadership-title" title="Leadership" />
         </div>
         <ul className="border-b border-line lg:col-span-8">
           {LEADERSHIP.map((p) => (

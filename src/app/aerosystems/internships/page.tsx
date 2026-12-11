@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 import { aero, EXTERNAL } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Engineering Learning & Research Programs | Gamyaa AeroSystems",
+  title: "Engineering Learning & Research Programs | Gamyaa Aero Systems",
   description:
     "Applied engineering programs across aerospace, defence, quality intelligence, cybersecurity, digital twins and advanced engineering systems, run on the Gamyaa aerospace programs site.",
   href: aero("/internships"),
@@ -21,7 +21,7 @@ export default function InternshipsPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "Internships", href: aero("/internships") },
             ]}
           />

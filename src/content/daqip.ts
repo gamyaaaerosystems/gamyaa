@@ -10,11 +10,11 @@ export const DAQIP = {
   shortExplanation:
     "A digital quality intelligence platform connecting engineering drawings, First Article Inspection, inspection, manufacturing evidence and approval.",
   oneSentence:
-    "DAQIP is Gamyaa AeroSystems' defence and aerospace manufacturing quality intelligence platform for FAI, inspection, quality evidence and engineering traceability.",
+    "DAQIP is Gamyaa Aero Systems' defence and aerospace manufacturing quality intelligence platform for FAI, inspection, quality evidence and engineering traceability.",
   summary:
     "DAQIP connects engineering drawings, manufacturing requirements, inspection planning, First Article Inspection, measurement evidence, supplier quality and approval through a trusted digital thread.",
   definition:
-    "DAQIP is the Defence Aerospace Quality Intelligence Platform developed by Gamyaa AeroSystems for aerospace and defence manufacturing quality, First Article Inspection, inspection intelligence, manufacturing evidence, supplier quality and engineering traceability.",
+    "DAQIP is the Defence Aerospace Quality Intelligence Platform developed by Gamyaa Aero Systems for aerospace and defence manufacturing quality, First Article Inspection, inspection intelligence, manufacturing evidence, supplier quality and engineering traceability.",
 } as const;
 
 export type Capability = {
@@ -170,7 +170,7 @@ export const DAQIP_FAQ = [
   },
   {
     q: "Who makes DAQIP?",
-    a: "DAQIP is developed by Gamyaa AeroSystems, Bangalore, India.",
+    a: "DAQIP is developed by Gamyaa Aero Systems, Bangalore, India.",
   },
   {
     q: "Who is DAQIP for?",

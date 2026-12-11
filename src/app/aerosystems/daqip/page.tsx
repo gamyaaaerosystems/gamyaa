@@ -64,7 +64,7 @@ export default function DaqipPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "Products", href: aero("/products") },
               { name: "DAQIP™", href: aero("/daqip") },
             ]}
@@ -144,7 +144,7 @@ export default function DaqipPage() {
             <dl className="mt-10 grid gap-6 border-t border-line pt-8 text-[0.9375rem] sm:grid-cols-3">
               <div>
                 <dt className="text-sm text-muted">Made by</dt>
-                <dd className="mt-1 text-ink-2">Gamyaa AeroSystems, Bangalore, India</dd>
+                <dd className="mt-1 text-ink-2">Gamyaa Aero Systems, Bangalore, India</dd>
               </div>
               <div>
                 <dt className="text-sm text-muted">For</dt>

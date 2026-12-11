@@ -36,8 +36,8 @@ export default function TermsPage() {
 
             <h2>1. About this website</h2>
             <p>
-              gamyaa.in provides general information about GAMYAA, Gamyaa AeroSystems and Gamyaa Ventures. Gamyaa
-              AeroSystems is operated by {AERO_COMPANY.legalName}, incorporated on {AERO_COMPANY.incorporatedOnDisplay}{" "}
+              gamyaa.in provides general information about GAMYAA, Gamyaa Aero Systems and Gamyaa Ventures. Gamyaa
+              Aero Systems is operated by {AERO_COMPANY.legalName}, incorporated on {AERO_COMPANY.incorporatedOnDisplay}{" "}
               (CIN {AERO_COMPANY.cin}).
             </p>
 
@@ -57,7 +57,7 @@ export default function TermsPage() {
 
             <h2>4. Intellectual property</h2>
             <p>
-              GAMYAA, Gamyaa AeroSystems, AEAIP™, DAQIP™ and AirCert AI™ names, logos and site content belong to their
+              GAMYAA, Gamyaa Aero Systems, AEAIP™, DAQIP™ and AirCert AI™ names, logos and site content belong to their
               respective owners. Illustrative drawings on this site are fictitious and are not customer data.
             </p>
 

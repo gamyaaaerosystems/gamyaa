@@ -6,7 +6,7 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
   return renderOg({
-    eyebrow: "Gamyaa AeroSystems · DAQIP™",
+    eyebrow: "Gamyaa Aero Systems · DAQIP™",
     title: "DAQIP™",
     subtitle: "Defence Aerospace Quality Intelligence Platform. Every requirement. Every measurement. Every approval. Traceable.",
     url: "gamyaa.in/aerosystems/daqip",

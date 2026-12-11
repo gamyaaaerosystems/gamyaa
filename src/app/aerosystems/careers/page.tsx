@@ -7,13 +7,13 @@ import { pageMetadata } from "@/lib/seo";
 import { aero, CONTACT } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Careers | Gamyaa AeroSystems",
+  title: "Careers | Gamyaa Aero Systems",
   description:
-    "Careers at Gamyaa AeroSystems, building Engineering Assurance Intelligence: systems engineering and V&V, aerospace quality, certification, software, AI, cybersecurity and product.",
+    "Careers at Gamyaa Aero Systems, building Engineering Assurance Intelligence: systems engineering and V&V, aerospace quality, certification, software, AI, cybersecurity and product.",
   href: aero("/careers"),
 });
 
-const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Careers — Gamyaa AeroSystems")}`;
+const mailto = `mailto:${CONTACT.email}?subject=${encodeURIComponent("Careers — Gamyaa Aero Systems")}`;
 
 export default function CareersPage() {
   return (
@@ -23,7 +23,7 @@ export default function CareersPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "Careers", href: aero("/careers") },
             ]}
           />

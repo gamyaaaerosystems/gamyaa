@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import { aero } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Contact Gamyaa AeroSystems | Bangalore, India",
+  title: "Contact Gamyaa Aero Systems | Bangalore, India",
   description:
-    "Contact Gamyaa AeroSystems about AEAIP™ and engineering assurance, a DAQIP™ demo, AirCert AI™, strategic partnerships, investor conversations or careers. Bangalore, India.",
+    "Contact Gamyaa Aero Systems about AEAIP™ and engineering assurance, a DAQIP™ demo, AirCert AI™, strategic partnerships, investor conversations or careers. Bangalore, India.",
   href: aero("/contact"),
 });
 
@@ -37,7 +37,7 @@ const INTENTS: ContactIntent[] = [
   {
     interest: "strategic-partnership",
     title: "Strategic Partnership",
-    body: "Engineering, technology or ecosystem collaboration with Gamyaa AeroSystems.",
+    body: "Engineering, technology or ecosystem collaboration with Gamyaa Aero Systems.",
     subject: "Strategic partnership",
     ga: { event: "contact_intent_select", params: { intent: "strategic-partnership" } },
   },
@@ -52,7 +52,7 @@ const INTENTS: ContactIntent[] = [
     interest: "careers",
     title: "Careers",
     body: "Introduce yourself if your experience fits the domains on our careers page.",
-    subject: "Careers — Gamyaa AeroSystems",
+    subject: "Careers — Gamyaa Aero Systems",
     ga: { event: "career_cta_click", params: { intent: "careers" }, also: "contact_intent_select" },
   },
 ];
@@ -64,13 +64,13 @@ export default function AeroContactPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "Contact", href: aero("/contact") },
             ]}
           />
         }
         eyebrow="Contact"
-        title="Talk to Gamyaa AeroSystems"
+        title="Talk to Gamyaa Aero Systems"
         lede="Choose what you would like to discuss. Email us, or call during Indian business hours."
       />
       <ContactSection formName="aerosystems_contact" intents={INTENTS} callCard={false} />

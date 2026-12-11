@@ -536,7 +536,7 @@ function DrawingSheet({ uid }: { uid: string }) {
         <line x1={622} y1={460} x2={622} y2={496} {...thin} />
         <line x1={690} y1={460} x2={690} y2={496} {...thin} />
         <text x={528} y={430} {...T} fontSize={9} letterSpacing="1.2">
-          GAMYAA AEROSYSTEMS
+          GAMYAA AERO SYSTEMS
         </text>
         <text x={768} y={430} textAnchor="end" {...T} fontSize={7.5}>
           ILLUSTRATIVE

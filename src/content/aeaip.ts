@@ -25,11 +25,11 @@ export const AEAIP = {
   expansion: "Launch systems · defence aerospace systems · aircraft and advanced aerospace systems",
   statement: "From engineering requirement to verified evidence and readiness decision.",
   definition:
-    "AEAIP is the Aerospace Engineering Assurance Intelligence Platform being researched and architected by Gamyaa AeroSystems. It is designed to connect engineering requirements, the exact configuration being evaluated, verification evidence and review decisions, so that teams can see what is verified, what is missing and what stands between them and the next readiness gate.",
+    "AEAIP is the Aerospace Engineering Assurance Intelligence Platform being researched and architected by Gamyaa Aero Systems. It is designed to connect engineering requirements, the exact configuration being evaluated, verification evidence and review decisions, so that teams can see what is verified, what is missing and what stands between them and the next readiness gate.",
   oneLiner:
     "AEAIP connects requirements, configuration, evidence and verification, so engineering teams can see what stands between them and the next readiness decision.",
   oneSentence:
-    "AEAIP is Gamyaa AeroSystems' flagship Engineering Assurance Intelligence architecture for defence, aerospace and space systems, with satellites and spacecraft as its first engineering focus.",
+    "AEAIP is Gamyaa Aero Systems' flagship Engineering Assurance Intelligence architecture for defence, aerospace and space systems, with satellites and spacecraft as its first engineering focus.",
 } as const;
 
 /** Mandatory date shown on every AEAIP knowledge page ("last reviewed"). */

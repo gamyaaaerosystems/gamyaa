@@ -269,6 +269,7 @@ body:has([data-keynote]) > :is(header, footer, a.sr-only-focusable) {
   }
   .kn-lockup-label {
     font-family: var(--font-mono);
+    white-space: nowrap;
     font-size: 1em;
     line-height: 1;
     letter-spacing: 0.28em;

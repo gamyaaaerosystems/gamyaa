@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         }
         eyebrow="Legal"
         title="Privacy Notice"
-        lede="This notice explains what this website collects, why, and the choices you have. It covers gamyaa.in, including Gamyaa AeroSystems and Gamyaa Ventures pages."
+        lede="This notice explains what this website collects, why, and the choices you have. It covers gamyaa.in, including Gamyaa Aero Systems and Gamyaa Ventures pages."
       />
       <Container className="pb-20">
         <div className="max-w-3xl">

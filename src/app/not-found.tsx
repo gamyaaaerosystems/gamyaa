@@ -25,7 +25,7 @@ export default function NotFound() {
           </li>
           <li>
             <Link href={aero("/")} className="btn btn-secondary">
-              Gamyaa AeroSystems
+              Gamyaa Aero Systems
             </Link>
           </li>
         </ul>

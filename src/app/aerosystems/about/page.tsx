@@ -10,9 +10,9 @@ import { pageMetadata, personLd } from "@/lib/seo";
 import { aero, AERO_COMPANY, EXTERNAL, PARENT_HOME } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "About Gamyaa AeroSystems | Engineering Assurance Intelligence for Defence, Aerospace & Space",
+  title: "About Gamyaa Aero Systems | Engineering Assurance Intelligence for Defence, Aerospace & Space",
   description:
-    "Gamyaa AeroSystems develops Engineering Assurance Intelligence for critical defence, aerospace and space systems: AEAIP™, DAQIP™ and AirCert AI™. Why we exist, what we believe and what we are building. Bangalore, India.",
+    "Gamyaa Aero Systems develops Engineering Assurance Intelligence for critical defence, aerospace and space systems: AEAIP™, DAQIP™ and AirCert AI™. Why we exist, what we believe and what we are building. Bangalore, India.",
   href: aero("/about"),
 });
 
@@ -59,14 +59,14 @@ export default function AboutPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "About", href: aero("/about") },
             ]}
           />
         }
         eyebrow="Company"
-        title="About Gamyaa AeroSystems"
-        lede="Gamyaa AeroSystems develops Engineering Assurance Intelligence for critical Defence, Aerospace and Space systems."
+        title="About Gamyaa Aero Systems"
+        lede="Gamyaa Aero Systems develops Engineering Assurance Intelligence for critical Defence, Aerospace and Space systems."
       />
 
       {/* Why we exist and the problem we chose */}
@@ -193,7 +193,7 @@ export default function AboutPage() {
           <div className="lg:col-span-6">
             <SectionHeader eyebrow="Company" id="about-contact-title" title="Talk to the team" />
             <p className="mt-6 max-w-xl text-[0.9375rem] leading-relaxed text-ink-2">
-              Gamyaa AeroSystems is part of{" "}
+              Gamyaa Aero Systems is part of{" "}
               <a href={PARENT_HOME} className="text-accent underline">
                 GAMYAA
               </a>{" "}

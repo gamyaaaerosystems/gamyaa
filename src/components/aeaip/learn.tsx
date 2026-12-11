@@ -51,7 +51,7 @@ export function KnowledgeHero({
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "AEAIP™", href: AEAIP_HREF },
               { name: page.title, href: page.href },
             ]}
@@ -248,7 +248,7 @@ export function RelatedTopics({ slugs, current }: { slugs: string[]; current: st
 export function Authorship({ status }: { status?: Status }) {
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
-      <span>Gamyaa AeroSystems — Engineering Assurance Research</span>
+      <span>Gamyaa Aero Systems — Engineering Assurance Research</span>
       <span aria-hidden>·</span>
       <span>
         Designed by{" "}

@@ -8,14 +8,14 @@ export const AIRCERT = {
   shortExplanation:
     "AI-assisted certification engineering for requirements, planning, verification and traceable certification evidence.",
   oneSentence:
-    "AirCert AI is Gamyaa AeroSystems' AI-assisted engineering copilot for airworthiness certification planning, compliance evidence and verification traceability.",
+    "AirCert AI is Gamyaa Aero Systems' AI-assisted engineering copilot for airworthiness certification planning, compliance evidence and verification traceability.",
   positioning: "An AI-assisted certification engineering platform.",
   problem:
     "Aerospace and defence MSMEs often have strong design and manufacturing capability but face delays in certification because the airworthiness process is documentation-heavy, standards-intensive and difficult to trace across requirements, verification and evidence.",
   response:
     "AirCert AI helps structure and accelerate certification preparation while keeping engineering and authority decisions under human control.",
   definition:
-    "AirCert AI is an Airworthiness Certification Engineering Copilot by Gamyaa AeroSystems that assists aerospace and defence teams with certification requirements, planning, compliance matrices, engineering documentation, verification activities and traceable certification evidence.",
+    "AirCert AI is an Airworthiness Certification Engineering Copilot by Gamyaa Aero Systems that assists aerospace and defence teams with certification requirements, planning, compliance matrices, engineering documentation, verification activities and traceable certification evidence.",
   boundary:
     "AirCert AI assists certification engineering. It does not independently certify aerospace products, and it does not replace certification authorities or their decisions.",
 } as const;
@@ -250,7 +250,7 @@ export const AIRCERT_FAQ = [
     q: "Does AirCert AI certify aerospace products?",
     a: "No. AirCert AI assists certification engineering work such as requirements mapping, planning, documentation and evidence preparation. Certification decisions remain with the responsible engineers, the design organisation and the certification authority.",
   },
-  { q: "Who makes AirCert AI?", a: "AirCert AI is being developed by Gamyaa AeroSystems, Bangalore, India." },
+  { q: "Who makes AirCert AI?", a: "AirCert AI is being developed by Gamyaa Aero Systems, Bangalore, India." },
   {
     q: "Who is AirCert AI for?",
     a: "Aerospace and defence MSMEs, engineering and design teams, certification and safety engineers, quality teams and system architects preparing products for airworthiness certification or type approval.",

@@ -6,7 +6,7 @@ import { Container, JsonLd, KeywordLine, SmartLink } from "@/components/ui/primi
 import { SPACE_ENGINEERING } from "@/content/space-engineering";
 import { gaAttrs, type AnalyticsEventName } from "@/lib/analytics";
 import { pageMetadata, parentOrganizationLd, spaceEngineeringLd, websiteLd } from "@/lib/seo";
-import { aero, EXTERNAL, parent } from "@/lib/site";
+import { AERO_SUBDOMAIN_ORIGIN, EXTERNAL, parent } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "GAMYAA | Aerospace, Defence, Space & Deep Tech",
@@ -186,12 +186,13 @@ type LinkDivision = {
 const AEROSYSTEMS: LinkDivision = {
   n: "01",
   key: "aerosystems",
-  title: "Gamyaa AeroSystems",
+  title: "Gamyaa Aero Systems",
   subtitle: "Engineering Assurance Intelligence · Defence · Aerospace · Space",
   body: "From engineering requirement to verified evidence and readiness decision: AEAIP™, DAQIP™ and AirCert AI™.",
   keywords: ["AEAIP™", "DAQIP™", "AirCert AI™", "Verification", "Readiness"],
-  cta: "Explore AeroSystems",
-  href: aero("/"),
+  cta: "Explore Aero Systems",
+  // The division's own address (same deployment, same tab), at the owner's request.
+  href: AERO_SUBDOMAIN_ORIGIN,
   event: "view_aerosystems",
   Glyph: AeroGlyph,
 };

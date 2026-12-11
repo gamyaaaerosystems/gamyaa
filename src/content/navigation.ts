@@ -60,7 +60,7 @@ export const AERO_MENU_GROUPS: NavGroup[] = [
 
 /** Businesses in division order (UFlight™ is external and stays out of the header), then Contact. */
 export const PARENT_NAV: NavItem[] = [
-  { label: "AeroSystems", href: aero("/") },
+  { label: "Aero Systems", href: aero("/") },
   { label: "Space Engineering", href: SPACE_ENGINEERING_HREF },
   { label: "Ventures", href: parent("/ventures") },
   { label: "Contact", href: parent("/contact") },

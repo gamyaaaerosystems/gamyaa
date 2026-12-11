@@ -241,7 +241,7 @@ function Opening() {
       <div className="kn-frame kn-opening">
         <OpeningScene />
         <div className="kn-opening-copy">
-          <KeynoteLockup className="kn-in kn-opening-lockup" style={d(1650)} title="Gamyaa AeroSystems" />
+          <KeynoteLockup className="kn-in kn-opening-lockup" style={d(1650)} title="Gamyaa Aero Systems" />
           <h2 className="kn-display kn-hero">
             <span className="kn-in kn-line" style={d(1800)}>
               Engineering
@@ -819,7 +819,7 @@ function Thanks({ contactHref }: { contactHref: string }) {
   const t = KN_THANKS;
   return (
     <div className="kn-frame kn-thanks">
-      <KeynoteLockup className="kn-in kn-thanks-lockup" style={d(60)} title="Gamyaa AeroSystems" />
+      <KeynoteLockup className="kn-in kn-thanks-lockup" style={d(60)} title="Gamyaa Aero Systems" />
       <h2 className="kn-display kn-hero kn-in" style={d(260)}>
         {t.title}
       </h2>

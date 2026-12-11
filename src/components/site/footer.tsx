@@ -131,12 +131,12 @@ export function AeroFooter() {
       <div className="container-x py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-6">
           <div className="sm:col-span-2 lg:col-span-2">
-            <Link href={aero("/")} aria-label="Gamyaa AeroSystems — home" className="inline-flex min-h-11 items-center gap-3">
+            <Link href={aero("/")} aria-label="Gamyaa Aero Systems — home" className="inline-flex min-h-11 items-center gap-3">
               <LogoMark className="h-8 w-auto" />
               <span className="flex flex-col gap-[5px]">
                 <LogoWord className="h-[10px] w-auto self-start" />
-                <span className="font-mono text-[0.625rem] uppercase leading-none tracking-[0.28em] text-muted">
-                  AeroSystems
+                <span className="whitespace-nowrap font-mono text-[0.625rem] uppercase leading-none tracking-[0.28em] text-muted">
+                  Aero Systems
                 </span>
               </span>
             </Link>

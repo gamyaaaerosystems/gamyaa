@@ -18,7 +18,7 @@ import { faqLd, pageMetadata, webPageLd } from "@/lib/seo";
 import { aero, EXTERNAL, PRIMARY_ORIGIN } from "@/lib/site";
 import banner from "./digital-twin-design.webp";
 
-const TITLE = "Digital Twin for Aerospace, Defence & Space | Gamyaa AeroSystems";
+const TITLE = "Digital Twin for Aerospace, Defence & Space | Gamyaa Aero Systems";
 // Kept under ~160 characters so search results show it in full.
 const DESCRIPTION =
   "Physics-based, mathematical and data-driven digital twins for aircraft, defence platforms, satellites and launch vehicles, traceable to real configuration.";
@@ -50,12 +50,12 @@ const FAQ = [
     a: "No. A 3D model shows geometry. A digital twin also models how the system behaves and stays linked to its real configuration and data. The interactive 3D demos on this page are visualisations, not digital twins.",
   },
   {
-    q: "How does Gamyaa AeroSystems approach digital twins?",
+    q: "How does Gamyaa Aero Systems approach digital twins?",
     a: "Every model is linked to the requirements it informs, the configuration it represents and the test or flight data that validates it, so each prediction can be traced and is flagged for review when the design changes. This work is at research stage.",
   },
   {
     q: "How can I discuss a digital twin for my programme?",
-    a: "Contact Gamyaa AeroSystems in Bangalore, India, with the platform, the question the twin must answer and the data you have today.",
+    a: "Contact Gamyaa Aero Systems in Bangalore, India, with the platform, the question the twin must answer and the data you have today.",
   },
 ];
 
@@ -147,7 +147,7 @@ export default function DigitalTwinPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "Digital Twin", href: aero("/digital-twin") },
             ]}
           />

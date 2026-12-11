@@ -21,7 +21,7 @@ function normalise(path: string): string {
   return path.startsWith("/") || path.startsWith("#") ? path : `/${path}`;
 }
 
-/** Link to a page inside Gamyaa AeroSystems, e.g. aero("/daqip"). */
+/** Link to a page inside Gamyaa Aero Systems, e.g. aero("/daqip"). */
 export function aero(path = "/"): string {
   const p = normalise(path);
   if (AERO_CANONICAL_MODE === "subdomain") return `${AERO_SUBDOMAIN_ORIGIN}${p || "/"}`;
@@ -50,7 +50,7 @@ export function absoluteUrl(href: string): string {
 
 export const BRAND = {
   parent: "GAMYAA",
-  aero: "Gamyaa AeroSystems",
+  aero: "Gamyaa Aero Systems",
   spaceEngineering: "Gamyaa Space Engineering",
   ventures: "Gamyaa Ventures",
   /**
@@ -94,7 +94,7 @@ const CURRENT_EMAIL = "gamyaa.aerosystems@gmail.com";
 export const CONTACT = {
   person: "Purushothama Padmanabha",
   role: "Founder & CEO",
-  organisation: "Gamyaa AeroSystems",
+  organisation: "Gamyaa Aero Systems",
   location: "Bangalore, India",
   email: (CORPORATE_EMAILS.find((e) => e.active)?.address ?? CURRENT_EMAIL) as string,
   phoneDisplay: "+91 98866 43942",

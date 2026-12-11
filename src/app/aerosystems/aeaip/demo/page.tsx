@@ -44,7 +44,7 @@ export default function DemoPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "AEAIP™", href: AEAIP_HREF },
               { name: "Interactive Assurance Demo", href: AEAIP_DEMO_HREF },
             ]}

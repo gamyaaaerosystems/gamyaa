@@ -5,9 +5,9 @@ import { pageMetadata } from "@/lib/seo";
 import { aero, EXTERNAL } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Keynote — Engineering Confidence. Mission Readiness. | Gamyaa AeroSystems",
+  title: "Keynote — Engineering Confidence. Mission Readiness. | Gamyaa Aero Systems",
   description:
-    "The Gamyaa AeroSystems keynote: why engineering evidence must match the exact configuration, and how AEAIP™ connects requirement, configuration, evidence, verification and readiness.",
+    "The Gamyaa Aero Systems keynote: why engineering evidence must match the exact configuration, and how AEAIP™ connects requirement, configuration, evidence, verification and readiness.",
   href: aero("/keynote"),
 });
 

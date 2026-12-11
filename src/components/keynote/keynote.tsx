@@ -307,12 +307,12 @@ export function Keynote({ homeHref, ...links }: SlideLinks & { homeHref: string 
       data-ga-section="keynote"
       role="region"
       aria-roledescription="keynote"
-      aria-label="Gamyaa AeroSystems keynote"
+      aria-label="Gamyaa Aero Systems keynote"
       tabIndex={-1}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
     >
-      <h1 className="sr-only">Gamyaa AeroSystems Keynote</h1>
+      <h1 className="sr-only">Gamyaa Aero Systems Keynote</h1>
 
       {instances.map((inst) => {
         const leaving = inst !== cur;

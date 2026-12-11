@@ -10,9 +10,9 @@ import { pageMetadata } from "@/lib/seo";
 import { aero } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Gamyaa AeroSystems | Engineering Assurance Intelligence — Defence · Aerospace · Space",
+  title: "Gamyaa Aero Systems | Engineering Assurance Intelligence — Defence · Aerospace · Space",
   description:
-    "Gamyaa AeroSystems builds Engineering Assurance Intelligence: AEAIP™ connects requirement, configuration, evidence, verification and readiness, with DAQIP™ for manufacturing and AirCert AI™ for certification assurance.",
+    "Gamyaa Aero Systems builds Engineering Assurance Intelligence: AEAIP™ connects requirement, configuration, evidence, verification and readiness, with DAQIP™ for manufacturing and AirCert AI™ for certification assurance.",
   href: aero("/"),
 });
 
@@ -30,7 +30,7 @@ export default function AeroSystemsPage() {
         <Container className="relative grid items-center gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-24">
           <div className="lg:col-span-7">
             <h1 className="anim-fade-up">
-              <span className="block text-lg font-medium tracking-tight text-ink-2 sm:text-xl">Gamyaa AeroSystems</span>
+              <span className="block text-lg font-medium tracking-tight text-ink-2 sm:text-xl">Gamyaa Aero Systems</span>
               <span className="display mt-5 block text-[2.75rem] text-ink sm:text-6xl lg:text-[4.25rem]">
                 {AEAIP.category}
               </span>

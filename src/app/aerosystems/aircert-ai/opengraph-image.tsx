@@ -6,7 +6,7 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
   return renderOg({
-    eyebrow: "Gamyaa AeroSystems · AirCert AI™",
+    eyebrow: "Gamyaa Aero Systems · AirCert AI™",
     title: "AirCert AI™",
     subtitle: "Airworthiness Certification Engineering Copilot. Planned product.",
     url: "gamyaa.in/aerosystems/aircert-ai",

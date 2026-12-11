@@ -7,16 +7,16 @@ import { parent } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Contact GAMYAA | Aerospace, Defence & Deep Tech",
   description:
-    "Contact GAMYAA about Gamyaa AeroSystems, Gamyaa Ventures, partnerships and engineering collaboration. Bangalore, India.",
+    "Contact GAMYAA about Gamyaa Aero Systems, Gamyaa Ventures, partnerships and engineering collaboration. Bangalore, India.",
   href: parent("/contact"),
 });
 
 const INTENTS: ContactIntent[] = [
   {
     interest: "daqip",
-    title: "Gamyaa AeroSystems",
+    title: "Gamyaa Aero Systems",
     body: "AEAIP™, DAQIP™ demos, AirCert AI™, engineering assurance problems and services.",
-    subject: "Gamyaa AeroSystems enquiry",
+    subject: "Gamyaa Aero Systems enquiry",
     ga: { event: "contact_sales_click" },
   },
   {
@@ -42,7 +42,7 @@ export default function ContactPage() {
         }
         eyebrow="Contact"
         title="Talk to GAMYAA"
-        lede="Questions about Gamyaa AeroSystems, Gamyaa Ventures or a partnership."
+        lede="Questions about Gamyaa Aero Systems, Gamyaa Ventures or a partnership."
       />
       <ContactSection formName="gamyaa_contact" intents={INTENTS} />
     </>

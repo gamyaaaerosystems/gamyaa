@@ -75,7 +75,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "drawing-intelligence",
     label: "Drawing Intelligence",
     title: "Drawing Intelligence — Engineering Drawings as Structured Requirements",
-    metaTitle: "Drawing Intelligence & Ballooning for Aerospace | Gamyaa AeroSystems",
+    metaTitle: "Drawing Intelligence & Ballooning for Aerospace | Gamyaa Aero Systems",
     metaDescription:
       "Turn aerospace and defence engineering drawings into structured characteristics: dimensions, GD&T, tolerances, notes and revisions, ready for inspection and FAI.",
     intro: "From a dense aerospace drawing to a reviewed, revision-aware list of characteristics.",
@@ -117,7 +117,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "first-article-inspection",
     label: "First Article Inspection",
     title: "First Article Inspection Software for Aerospace & Defence",
-    metaTitle: "First Article Inspection (FAI) & AS9102 Software for Aerospace | Gamyaa AeroSystems",
+    metaTitle: "First Article Inspection (FAI) & AS9102 Software for Aerospace | Gamyaa Aero Systems",
     metaDescription:
       "First Article Inspection software for aerospace and defence: drawing ballooning, AS9102 Forms 1, 2 and 3, full and partial FAI, measurement evidence and FAIR review.",
     intro: "From engineering drawing to reviewed FAIR.",
@@ -148,7 +148,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "inspection-intelligence",
     label: "Inspection Intelligence",
     title: "Inspection Intelligence — Every Characteristic, a Method and a Result",
-    metaTitle: "Aerospace Inspection Software & Inspection Planning | Gamyaa AeroSystems",
+    metaTitle: "Aerospace Inspection Software & Inspection Planning | Gamyaa Aero Systems",
     metaDescription:
       "Plan aerospace inspection by characteristic: measurement methods, gauges, CMM results and inspection evidence, each linked back to the drawing requirement.",
     intro: "Know how every requirement was measured, with what, and what the result was.",
@@ -190,7 +190,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "manufacturing-quality",
     label: "Manufacturing Quality",
     title: "Manufacturing Quality — Traceable Evidence Through Production",
-    metaTitle: "Defence Manufacturing Quality Software | Gamyaa AeroSystems",
+    metaTitle: "Defence Manufacturing Quality Software | Gamyaa Aero Systems",
     metaDescription:
       "Manufacturing quality for aerospace and defence: in-process and final inspection, manufacturing records and quality evidence linked to engineering requirements.",
     intro: "In-process checks, final inspection and records held against the requirements they verify.",
@@ -230,7 +230,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "supplier-quality",
     label: "Supplier Quality",
     title: "Supplier Quality — One Evidence Standard Across the Supply Chain",
-    metaTitle: "Aerospace Supplier Quality & Supplier FAIR | Gamyaa AeroSystems",
+    metaTitle: "Aerospace Supplier Quality & Supplier FAIR | Gamyaa Aero Systems",
     metaDescription:
       "Aerospace supplier quality: supplier FAIR workflow, supplier inspection records, acceptance and rejection decisions, and supplier evidence in one traceable record.",
     intro: "Supplier FAIRs and inspection records reviewed against the same requirements as your own.",
@@ -270,7 +270,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "airworthiness-certification",
     label: "Airworthiness Certification",
     title: "Airworthiness Certification Engineering — Structured, Traceable, Human-Approved",
-    metaTitle: "Airworthiness Certification Software & Planning Support | Gamyaa AeroSystems",
+    metaTitle: "Airworthiness Certification Software & Planning Support | Gamyaa Aero Systems",
     metaDescription:
       "AI-assisted airworthiness certification engineering: certification basis, requirements mapping, compliance matrix, means of compliance, certification planning and qualification test planning.",
     intro: "Certification basis, requirements and means of compliance kept consistent across a programme.",
@@ -313,7 +313,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "certification-evidence",
     label: "Certification Evidence",
     title: "Certification Evidence Management — From Requirement to Compliance Finding",
-    metaTitle: "Certification Evidence Management | Gamyaa AeroSystems",
+    metaTitle: "Certification Evidence Management | Gamyaa Aero Systems",
     metaDescription:
       "Certification evidence management for aerospace and defence: evidence graph, readiness tracking, document completeness checks and authority comment resolution.",
     intro: "Know what evidence exists, what is approved and what is still missing.",
@@ -354,7 +354,7 @@ export const SOLUTIONS: Solution[] = [
     slug: "engineering-assurance",
     label: "Engineering Assurance",
     title: "Engineering Assurance",
-    metaTitle: "Engineering Assurance for Aerospace & Space Systems | Gamyaa AeroSystems",
+    metaTitle: "Engineering Assurance for Aerospace & Space Systems | Gamyaa Aero Systems",
     metaDescription:
       "Engineering assurance connects requirements, configuration, evidence and verification so that readiness decisions rest on current evidence. How AEAIP™ approaches it for defence, aerospace and space programmes.",
     intro: "Know whether the evidence behind a readiness decision still applies to the configuration you are reviewing.",

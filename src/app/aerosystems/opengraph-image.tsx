@@ -7,7 +7,7 @@ export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
   return renderOg({
-    eyebrow: "Gamyaa AeroSystems",
+    eyebrow: "Gamyaa Aero Systems",
     title: "Engineering Assurance Intelligence",
     subtitle: "Defence · Aerospace · Space. From engineering requirement to verified evidence and readiness decision.",
     url: "gamyaa.in/aerosystems",

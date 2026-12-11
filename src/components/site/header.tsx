@@ -21,13 +21,13 @@ function AeroBrand() {
     <Link
       href={aero("/")}
       className="flex min-h-11 items-center gap-3"
-      aria-label="Gamyaa AeroSystems — home"
+      aria-label="Gamyaa Aero Systems — home"
     >
       <LogoMark className="h-7 w-auto" />
       <span className="flex flex-col gap-[5px]">
         <LogoWord className="h-[9px] w-auto self-start" />
-        <span className="font-mono text-[0.625rem] uppercase leading-none tracking-[0.28em] text-muted">
-          AeroSystems
+        <span className="whitespace-nowrap font-mono text-[0.625rem] uppercase leading-none tracking-[0.28em] text-muted">
+          Aero Systems
         </span>
       </span>
     </Link>

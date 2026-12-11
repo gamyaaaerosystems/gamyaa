@@ -8,9 +8,9 @@ import { pageMetadata } from "@/lib/seo";
 import { aero } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Products — AEAIP™, DAQIP™ & AirCert AI™ | Gamyaa AeroSystems",
+  title: "Products — AEAIP™, DAQIP™ & AirCert AI™ | Gamyaa Aero Systems",
   description:
-    "Gamyaa AeroSystems Engineering Assurance Platforms: AEAIP™ (flagship, Research & Architecture), with DAQIP™ for manufacturing assurance and AirCert AI™ for certification assurance inside it. Honest status for every platform.",
+    "Gamyaa Aero Systems Engineering Assurance Platforms: AEAIP™ (flagship, Research & Architecture), with DAQIP™ for manufacturing assurance and AirCert AI™ for certification assurance inside it. Honest status for every platform.",
   href: aero("/products"),
 });
 
@@ -27,7 +27,7 @@ export default function ProductsPage() {
         breadcrumbs={
           <Breadcrumbs
             items={[
-              { name: "Gamyaa AeroSystems", href: aero("/") },
+              { name: "Gamyaa Aero Systems", href: aero("/") },
               { name: "Products", href: aero("/products") },
             ]}
           />

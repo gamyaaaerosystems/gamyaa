@@ -8,7 +8,7 @@ import { TIMELINE } from "@/content/timeline";
 export function Timeline() {
   return (
     <div>
-      <ol aria-label="Gamyaa AeroSystems evolution" className="relative grid gap-8 lg:grid-cols-5 lg:gap-6">
+      <ol aria-label="Gamyaa Aero Systems evolution" className="relative grid gap-8 lg:grid-cols-5 lg:gap-6">
         <span aria-hidden className="absolute bottom-2 left-[5px] top-2 w-px bg-line-strong lg:bottom-auto lg:left-0 lg:right-0 lg:top-[5px] lg:h-px lg:w-auto" />
         {TIMELINE.map((m) => {
           const now = m.kind === "current";

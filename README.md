@@ -1,6 +1,6 @@
 # GAMYAA website
 
-Source for **gamyaa.in**: the GAMYAA parent site, **Gamyaa AeroSystems** (`/aerosystems`, including the AEAIP™ flagship at `/aerosystems/aeaip`) and **Gamyaa Ventures** (`/ventures`).
+Source for **gamyaa.in**: the GAMYAA parent site, **Gamyaa Aero Systems** (`/aerosystems`, including the AEAIP™ flagship at `/aerosystems/aeaip`) and **Gamyaa Ventures** (`/ventures`).
 
 Built with Next.js 16 (App Router, Cache Components, statically prerendered), React 19, TypeScript and Tailwind CSS v4. Every page is static HTML; the only server code is the contact form endpoint (`/api/contact`).
 
@@ -23,7 +23,7 @@ Copy `.env.example` to `.env.local` to change configuration (see below).
 | What | File |
 | --- | --- |
 | Contact email, phone, location, external links | `src/lib/site.ts` (`CONTACT`, `EXTERNAL`). To make a corporate mailbox primary, set `active: true` in `CORPORATE_EMAILS` |
-| Incorporation flag (switches footer and structured data to "Gamyaa AeroSystems Private Limited") | `src/lib/site.ts` → `BRAND.aeroIncorporated` (only after incorporation is confirmed) |
+| Incorporation flag (switches footer and structured data to "GAMYAA Aero Systems Private Limited") | `src/lib/site.ts` → `BRAND.aeroIncorporated` (only after incorporation is confirmed) |
 | Product / capability status labels | `src/content/status.ts`, `src/content/aeaip.ts` (`AEAIP_CAPABILITIES`, `AEAIP_STAGES`), `src/content/daqip.ts`, `src/content/solutions.ts` |
 | AEAIP™ core content (definitions, platform hierarchy, knowledge-page registry, trust principles, roadmap stages) | `src/content/aeaip.ts` |
 | AEAIP review gates (MCR → MRR) | `src/content/review-gates.ts` |
