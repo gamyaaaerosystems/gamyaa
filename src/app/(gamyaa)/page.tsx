@@ -1,15 +1,18 @@
 import Link from "next/link";
+import type { JSX } from "react";
 import { LogoMark, LogoWord } from "@/components/brand/logo";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
+import { SpaceEngineeringVisual } from "@/components/space/space-visual";
 import { Container, JsonLd, KeywordLine, SmartLink } from "@/components/ui/primitives";
-import { gaAttrs } from "@/lib/analytics";
-import { pageMetadata, parentOrganizationLd, websiteLd } from "@/lib/seo";
+import { SPACE_ENGINEERING } from "@/content/space-engineering";
+import { gaAttrs, type AnalyticsEventName } from "@/lib/analytics";
+import { pageMetadata, parentOrganizationLd, spaceEngineeringLd, websiteLd } from "@/lib/seo";
 import { aero, EXTERNAL, parent } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "GAMYAA | Aerospace, Defence, Space & Deep Tech",
   description:
-    "GAMYAA builds and supports engineering technologies across aerospace, defence, space, aircraft health monitoring, manufacturing intelligence and deep tech.",
+    "GAMYAA builds and supports engineering technologies across aerospace, defence, space engineering, aircraft health monitoring, manufacturing intelligence and deep tech.",
   href: parent("/"),
 });
 
@@ -126,37 +129,144 @@ const UFLIGHT = {
   secondary: { cta: "Cybersecurity & Digital Twin", href: EXTERNAL.uflightCybersecurity },
 };
 
-const DIVISIONS = [
-  {
-    n: "01",
-    key: "aerosystems" as const,
-    title: "Gamyaa AeroSystems",
-    subtitle: "Engineering Assurance Intelligence · Defence · Aerospace · Space",
-    body: "From engineering requirement to verified evidence and readiness decision: AEAIP™, DAQIP™ and AirCert AI™.",
-    keywords: ["AEAIP™", "DAQIP™", "AirCert AI™", "Verification", "Readiness"],
-    cta: "Explore AeroSystems",
-    href: aero("/"),
-    event: "view_aerosystems" as const,
-    Glyph: AeroGlyph,
-  },
-  {
-    n: "02",
-    key: "ventures" as const,
-    title: "Gamyaa Ventures",
-    subtitle: "Strategic Ventures for Aerospace, Defence, Space & Deep Tech",
-    body: "Building and backing engineering-led technologies across aerospace, defence, space and advanced manufacturing.",
-    keywords: ["Aerospace", "Defence", "Space", "Advanced Manufacturing", "Deep Tech"],
-    cta: "Explore Ventures",
-    href: parent("/ventures"),
-    event: "view_ventures" as const,
-    Glyph: VenturesGlyph,
-  },
-];
+type LinkDivision = {
+  n: string;
+  key: "aerosystems" | "ventures";
+  title: string;
+  subtitle: string;
+  body: string;
+  keywords: string[];
+  cta: string;
+  href: string;
+  event: AnalyticsEventName;
+  Glyph: () => JSX.Element;
+};
+
+const AEROSYSTEMS: LinkDivision = {
+  n: "01",
+  key: "aerosystems",
+  title: "Gamyaa AeroSystems",
+  subtitle: "Engineering Assurance Intelligence · Defence · Aerospace · Space",
+  body: "From engineering requirement to verified evidence and readiness decision: AEAIP™, DAQIP™ and AirCert AI™.",
+  keywords: ["AEAIP™", "DAQIP™", "AirCert AI™", "Verification", "Readiness"],
+  cta: "Explore AeroSystems",
+  href: aero("/"),
+  event: "view_aerosystems",
+  Glyph: AeroGlyph,
+};
+
+const VENTURES: LinkDivision = {
+  n: "04",
+  key: "ventures",
+  title: "Gamyaa Ventures",
+  subtitle: "Strategic Ventures for Aerospace, Defence, Space & Deep Tech",
+  body: "Building and backing engineering-led technologies across aerospace, defence, space and advanced manufacturing.",
+  keywords: ["Aerospace", "Defence", "Space", "Advanced Manufacturing", "Deep Tech"],
+  cta: "Explore Ventures",
+  href: parent("/ventures"),
+  event: "view_ventures",
+  Glyph: VenturesGlyph,
+};
+
+/** Second analytics event per Space Engineering platform, matching the site's existing events. */
+const SPACE_ALSO: Partial<Record<(typeof SPACE_ENGINEERING.verticals)[number]["key"], AnalyticsEventName>> = {
+  satellite_digital_twin: "cubetwin_demo_open",
+  aerospace_ai_cybersecurity: "aerospace_cybersecurity_click",
+};
+
+const titleClass = "text-2xl font-medium tracking-tight text-ink sm:text-[2rem]";
+const subtitleClass = "mt-2 text-[0.9375rem] font-medium text-ink-2";
+const bodyClass = "mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted";
+
+function DivisionLabel({ n }: { n: string }) {
+  return (
+    <div className="flex items-center justify-between font-mono text-xs text-subtle">
+      <span>{n}</span>
+      <span className="uppercase tracking-[0.12em]">Division</span>
+    </div>
+  );
+}
+
+/**
+ * Divisions 01 and 04: the whole card is one internal link. Every division uses the same
+ * row: label, then text left and visual right from md; on phones the visual sits on top.
+ */
+function LinkDivisionCard({ d }: { d: LinkDivision }) {
+  return (
+    <Link
+      href={d.href}
+      {...gaAttrs(d.event, { cta_label: d.cta, destination: d.href, division: d.key }, "division_card_click")}
+      className="card ticks group flex h-full flex-col p-6 transition-colors hover:border-line-strong sm:p-10"
+    >
+      <DivisionLabel n={d.n} />
+      <div className="mt-8 grid gap-8 sm:mt-10 md:grid-cols-12 md:items-center md:gap-10">
+        <div className="w-full max-w-[17rem] md:order-last md:col-span-5 md:max-w-[22rem] md:justify-self-end">
+          <d.Glyph />
+        </div>
+        <div className="flex flex-col md:col-span-7">
+          <h3 className={titleClass}>{d.title}</h3>
+          <p className={subtitleClass}>{d.subtitle}</p>
+          <p className={bodyClass}>{d.body}</p>
+          <KeywordLine items={d.keywords} className="mt-6" />
+          <span className="mt-8 inline-flex min-h-11 items-center gap-2 font-medium text-ink">
+            {d.cta}
+            <ArrowRight className="transition-transform group-hover:translate-x-1" />
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
+/**
+ * Division 02. Three destinations (GAMYAA's own space platforms), so the card is not a
+ * link; each vertical has its own CTA, opening in a new tab. The satellite is decorative.
+ */
+function SpaceEngineeringCard() {
+  const s = SPACE_ENGINEERING;
+  return (
+    <div className="card ticks flex h-full flex-col p-6 sm:p-10">
+      <DivisionLabel n={s.n} />
+      <div className="mt-8 grid gap-8 sm:mt-10 md:grid-cols-12 md:items-center md:gap-10">
+        <div className="w-full max-w-[26rem] md:order-last md:col-span-6 md:max-w-none">
+          <SpaceEngineeringVisual />
+        </div>
+        <div className="flex flex-col md:col-span-6">
+          <h3 className={titleClass}>{s.title}</h3>
+          <p className={subtitleClass}>{s.tagline}</p>
+          <p className={bodyClass}>{s.description}</p>
+          <KeywordLine items={[...s.keywords]} className="mt-6" />
+        </div>
+      </div>
+      <ul className="mt-10 grid divide-y divide-line border-t border-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+        {s.verticals.map((v) => (
+          <li key={v.key} className="flex flex-col py-6 last:pb-0 lg:px-8 lg:pb-0 lg:pt-8 lg:first:pl-0 lg:last:pr-0">
+            <h4 className="text-[1.0625rem] font-medium tracking-tight text-ink">{v.title}</h4>
+            <p className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-muted">{v.body}</p>
+            <a
+              href={v.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-ga-label={v.key}
+              {...gaAttrs("division_card_click", { cta_label: v.cta, division: "space_engineering" }, SPACE_ALSO[v.key])}
+              className="group/cta mt-5 inline-flex min-h-11 items-center gap-2 self-start font-medium text-ink"
+            >
+              {v.cta}
+              <ArrowUpRight className="transition-transform group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5" />
+              <span className="sr-only">: {v.srContext} (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
       <JsonLd data={parentOrganizationLd()} />
+      <JsonLd data={spaceEngineeringLd()} />
       <JsonLd data={websiteLd()} />
 
       {/* Hero */}
@@ -191,54 +301,32 @@ export default function HomePage() {
           <h2 id="divisions-title" className="sr-only">
             GAMYAA businesses
           </h2>
-          <ul className="grid gap-4 md:grid-cols-2 lg:gap-6">
-            {DIVISIONS.map((d) => (
-              <li key={d.title}>
-                <Link
-                  href={d.href}
-                  {...gaAttrs(d.event, { cta_label: d.cta, destination: d.href, division: d.key }, "division_card_click")}
-                  className="card ticks group flex h-full flex-col p-6 transition-colors hover:border-line-strong sm:p-10"
-                >
-                  <span className="flex items-center justify-between font-mono text-xs text-subtle">
-                    <span>{d.n}</span>
-                    <span className="uppercase tracking-[0.12em]">Division</span>
-                  </span>
-                  <span className="mt-8 block w-full max-w-[17rem] sm:mt-10">
-                    <d.Glyph />
-                  </span>
-                  <span className="mt-8 block text-2xl font-medium tracking-tight text-ink sm:text-[2rem]">
-                    {d.title}
-                  </span>
-                  <span className="mt-2 block text-[0.9375rem] font-medium text-ink-2">{d.subtitle}</span>
-                  <span className="mt-4 block flex-1 text-[0.9375rem] leading-relaxed text-muted">{d.body}</span>
-                  <KeywordLine items={d.keywords} className="mt-6" />
-                  <span className="mt-8 inline-flex min-h-11 items-center gap-2 font-medium text-ink">
-                    {d.cta}
-                    <ArrowRight className="transition-transform group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-            {/* Division 03 spans the full grid from md; text left, HUMS visual right. On phones it
-                stacks like the other cards (visual on top, small). External: opens uflight.in. */}
-            <li className="md:col-span-2">
+          {/* 01 AeroSystems · 02 Space Engineering · 03 UFlight™ · 04 Ventures, one full-width row each.
+              The ids are the homepage section anchors (/#space-engineering etc.). */}
+          <ul className="grid gap-4 lg:gap-6">
+            <li id="aerosystems">
+              <LinkDivisionCard d={AEROSYSTEMS} />
+            </li>
+            <li id={SPACE_ENGINEERING.anchor}>
+              <SpaceEngineeringCard />
+            </li>
+            {/* Division 03: text left, HUMS visual right from md; on phones the visual sits on top.
+                External: opens uflight.in. */}
+            <li id="uflight">
               {/* Two destinations, so the card is not itself a link (links cannot nest): the primary
                   CTA stretches over the whole card; the secondary CTA sits above it. */}
               <div className="card ticks group relative flex h-full flex-col p-6 transition-colors hover:border-line-strong has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-2 has-[[data-card-link]:focus-visible]:outline-[var(--focus)] sm:p-10">
-                <span className="flex items-center justify-between font-mono text-xs text-subtle">
-                  <span>{UFLIGHT.n}</span>
-                  <span className="uppercase tracking-[0.12em]">Division</span>
-                </span>
-                <span className="mt-8 grid gap-8 sm:mt-10 md:grid-cols-12 md:items-center md:gap-10">
-                  <span className="block w-full max-w-[17rem] md:order-last md:col-span-5 md:max-w-[28rem] md:justify-self-end">
+                <DivisionLabel n={UFLIGHT.n} />
+                <div className="mt-8 grid gap-8 sm:mt-10 md:grid-cols-12 md:items-center md:gap-10">
+                  <div className="w-full max-w-[17rem] md:order-last md:col-span-5 md:max-w-[28rem] md:justify-self-end">
                     <UFlightGlyph />
-                  </span>
-                  <span className="flex flex-col md:col-span-7">
-                    <span className="block text-2xl font-medium tracking-tight text-ink sm:text-[2rem]">{UFLIGHT.title}</span>
-                    <span className="mt-2 block text-[0.9375rem] font-medium text-ink-2">{UFLIGHT.subtitle}</span>
-                    <span className="mt-4 block max-w-2xl text-[0.9375rem] leading-relaxed text-muted">{UFLIGHT.body}</span>
+                  </div>
+                  <div className="flex flex-col md:col-span-7">
+                    <h3 className={titleClass}>{UFLIGHT.title}</h3>
+                    <p className={subtitleClass}>{UFLIGHT.subtitle}</p>
+                    <p className={bodyClass}>{UFLIGHT.body}</p>
                     <KeywordLine items={UFLIGHT.keywords} className="mt-6" />
-                    <span className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-1">
+                    <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-1">
                       <a
                         href={UFLIGHT.href}
                         target="_blank"
@@ -264,10 +352,13 @@ export default function HomePage() {
                         <ArrowUpRight className="transition-transform group-hover/cyber:-translate-y-0.5 group-hover/cyber:translate-x-0.5" />
                         <span className="sr-only">(opens the UFlight cybersecurity and digital twin website in a new tab)</span>
                       </a>
-                    </span>
-                  </span>
-                </span>
+                    </div>
+                  </div>
+                </div>
               </div>
+            </li>
+            <li id="ventures">
+              <LinkDivisionCard d={VENTURES} />
             </li>
           </ul>
         </Container>

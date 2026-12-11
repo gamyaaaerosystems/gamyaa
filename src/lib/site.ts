@@ -51,6 +51,7 @@ export function absoluteUrl(href: string): string {
 export const BRAND = {
   parent: "GAMYAA",
   aero: "Gamyaa AeroSystems",
+  spaceEngineering: "Gamyaa Space Engineering",
   ventures: "Gamyaa Ventures",
   /**
    * GAMYAA Aero Systems Private Limited was incorporated on 18 November 2026 (see

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SPACE_ENGINEERING, SPACE_ENGINEERING_HREF } from "@/content/space-engineering";
 import { absoluteUrl, aero, AERO_COMPANY, aeroLegalName, BRAND, CONTACT, DESIGNER, parent, PRIMARY_ORIGIN } from "./site";
 
 type PageMetaInput = {
@@ -75,6 +76,7 @@ export const ENGINEERING_ASSURANCE_DEFINITION =
 export const ORG_ID = `${PRIMARY_ORIGIN}/#organization`;
 export const AERO_ORG_ID = `${absoluteUrl(aero())}#organization`;
 export const WEBSITE_ID = `${PRIMARY_ORIGIN}/#website`;
+export const SPACE_ENGINEERING_ID = `${PRIMARY_ORIGIN}/#space-engineering`;
 
 const LOGO = `${PRIMARY_ORIGIN}/brand/gamyaa-logo.png`;
 
@@ -87,8 +89,40 @@ export function parentOrganizationLd() {
     url: PRIMARY_ORIGIN,
     logo: LOGO,
     description:
-      "GAMYAA builds and supports engineering technologies across aerospace, defence, space, manufacturing intelligence and deep tech.",
+      "GAMYAA builds and supports engineering technologies across aerospace, defence, space engineering, manufacturing intelligence and deep tech.",
     subOrganization: [{ "@id": AERO_ORG_ID }],
+    // A division of GAMYAA, not a separate company.
+    department: [{ "@id": SPACE_ENGINEERING_ID }],
+  };
+}
+
+/** Gamyaa Space Engineering (homepage Division 02) and the GAMYAA platforms it links to. */
+export function spaceEngineeringLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": SPACE_ENGINEERING_ID,
+    name: SPACE_ENGINEERING.title,
+    url: absoluteUrl(SPACE_ENGINEERING_HREF),
+    logo: LOGO,
+    slogan: SPACE_ENGINEERING.tagline,
+    description: SPACE_ENGINEERING.description,
+    parentOrganization: { "@id": ORG_ID },
+    knowsAbout: [
+      "Space engineering",
+      "Satellite systems engineering",
+      "Spacecraft subsystem engineering",
+      "Digital twins for satellites",
+      "Space education",
+      "Aerospace artificial intelligence",
+      "Aerospace cybersecurity",
+    ],
+    subjectOf: SPACE_ENGINEERING.verticals.map((v) => ({
+      "@type": "WebPage",
+      name: v.title,
+      description: v.body,
+      url: v.href,
+    })),
   };
 }
 

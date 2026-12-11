@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { LogoMark, LogoWord } from "@/components/brand/logo";
 import { ArrowUpRight } from "@/components/ui/icons";
 import { SmartLink } from "@/components/ui/primitives";
+import { SPACE_ENGINEERING_HREF } from "@/content/space-engineering";
 import { aero, AERO_COMPANY, aeroLegalName, BRAND, CONTACT, DESIGNER, EXTERNAL, parent, PARENT_HOME } from "@/lib/site";
 
 function Col({ title, children }: { title: string; children: ReactNode }) {
@@ -53,16 +54,20 @@ export function ParentFooter() {
             <LogoWord className="h-3 w-auto" />
           </Link>
         </div>
+        {/* Same order as the homepage divisions: 01 AeroSystems, 02 Space Engineering, 03 UFlight™, 04 Ventures. */}
         <Col title="Businesses">
           <Item href={aero("/")} ga={{ event: "view_aerosystems" }}>
             {BRAND.aero}
           </Item>
-          <Item href={parent("/ventures")} ga={{ event: "view_ventures" }}>
-            {BRAND.ventures}
+          <Item href={SPACE_ENGINEERING_HREF} ga={{ event: "view_space_engineering" }}>
+            {BRAND.spaceEngineering}
           </Item>
           {/* Mirrors homepage Division 03; external site, tracked as an outbound click (domain only). */}
           <Item href={EXTERNAL.uflight} external>
             UFlight™
+          </Item>
+          <Item href={parent("/ventures")} ga={{ event: "view_ventures" }}>
+            {BRAND.ventures}
           </Item>
         </Col>
         <Col title="Ecosystem Initiative">

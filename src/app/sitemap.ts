@@ -9,6 +9,7 @@ import digitalTwinBanner from "./aerosystems/digital-twin/digital-twin-design.we
 const V1 = "2026-10-19";
 const AEAIP_RELEASE = "2026-10-24";
 const DIGITAL_TWIN_RELEASE = "2026-10-30";
+const SPACE_ENGINEERING_RELEASE = "2026-12-11";
 
 type Entry = [href: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"], lastModified: string];
 
@@ -19,7 +20,7 @@ const IMAGES: Record<string, string[]> = {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: Entry[] = [
-    [parent("/"), 1, "monthly", AEAIP_RELEASE],
+    [parent("/"), 1, "monthly", SPACE_ENGINEERING_RELEASE],
     [aero("/"), 1, "weekly", AEAIP_RELEASE],
     // AEAIP™ flagship and its knowledge pages
     [aero("/aeaip"), 0.95, "weekly", AEAIP_RELEASE],

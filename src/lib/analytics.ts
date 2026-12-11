@@ -15,6 +15,7 @@ export type AnalyticsEventName =
   | "nav_click"
   | "view_aerosystems"
   | "view_ventures"
+  | "view_space_engineering"
   | "view_daqip"
   | "daqip_research_click"
   | "demo_interest"
@@ -65,6 +66,7 @@ export const ANALYTICS_EVENTS: ReadonlySet<string> = new Set<AnalyticsEventName>
   "nav_click",
   "view_aerosystems",
   "view_ventures",
+  "view_space_engineering",
   "view_daqip",
   "daqip_research_click",
   "demo_interest",
@@ -244,7 +246,7 @@ const ENUM_PARAMS: Partial<Record<AnalyticsParam, ReadonlySet<string>>> = {
   person_name: new Set(["Purushothama Padmanabha", "Manjunatha G", "Sudarshana Karkala"]),
   form_name: new Set(["aerosystems_contact", "gamyaa_contact"]),
   // Homepage division cards (division_card_click).
-  division: new Set(["aerosystems", "ventures", "uflight"]),
+  division: new Set(["aerosystems", "space_engineering", "uflight", "ventures"]),
   // Where the Login link was used (login_click). Never identity or auth state.
   source: new Set(["desktop_header", "mobile_menu"]),
   error_type: new Set([
