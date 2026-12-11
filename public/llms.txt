@@ -1,25 +1,49 @@
-# GAMYAA
+# Gamyaa Aero Systems
 
-> GAMYAA builds and supports engineering technologies across aerospace, defence, space, aircraft health monitoring, manufacturing intelligence and deep tech. Its aerospace business, Gamyaa Aero Systems (GAMYAA Aero Systems Private Limited, Bangalore, India), builds Engineering Assurance Intelligence and digital twins for defence, aerospace and space programmes. Gamyaa Space Engineering advances space research, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.
+> Aerospace, Defence and Space Engineering.
+
+Official website: https://www.gamyaa.in/
+
+Legal entity: GAMYAA Aero Systems Private Limited
+
+Brand: GAMYAA / Gamyaa Aero Systems / Gamyaa AeroSystems
+
+Location: Bengaluru, Karnataka, India.
+
+## Core Engineering Areas
+
+- Aerospace Engineering Assurance Intelligence
+- Defence Aerospace Quality Intelligence
+- Airworthiness Certification Intelligence
+- Space Engineering
+- Satellite Engineering
+- CubeSat Digital Twins
+- Aerospace AI and Cybersecurity
+- Space Education
+
+## Official Resources
+
+- [Official Website](https://www.gamyaa.in/)
+- [Products](https://www.gamyaa.in/aerosystems/products)
 
 Every capability on the site carries a maturity status (Research, Research & Architecture, In Development, Planned). Items marked research or planned are not released products.
 
 ## Gamyaa Aero Systems
 
-- [Gamyaa Aero Systems](https://gamyaa.in/aerosystems): Engineering Assurance Intelligence for defence, aerospace and space: AEAIP™, with DAQIP™ for manufacturing and AirCert AI™ for certification assurance.
-- [Digital Twin](https://gamyaa.in/aerosystems/digital-twin): Physics-based, mathematical-model and data-driven digital twins for aircraft, defence platforms, satellites and launch vehicles, each traceable to the requirements, configuration and test evidence behind its predictions. Status: Research.
-- [AEAIP™](https://gamyaa.in/aerosystems/aeaip): Aerospace Engineering Assurance Intelligence Platform connecting requirements, configuration, evidence, verification and readiness, starting with satellites and spacecraft. Status: Research & Architecture.
-- [DAQIP™](https://gamyaa.in/aerosystems/daqip): Defence Aerospace Quality Intelligence Platform for drawings, First Article Inspection (AS9102), inspection, supplier quality and manufacturing evidence. Status: In Development.
-- [AirCert AI™](https://gamyaa.in/aerosystems/aircert-ai): Certification assurance for certification basis, compliance planning, verification and traceable certification evidence. Status: Planned.
-- [Research](https://gamyaa.in/aerosystems/research): Engineering assurance research areas, each with its current maturity.
-- [Solutions](https://gamyaa.in/aerosystems/solutions): First Article Inspection, inspection, manufacturing and supplier quality, airworthiness, certification evidence and engineering assurance.
-- [Services](https://gamyaa.in/aerosystems/services): Engineering assurance advisory, FAI / AS9102 digitalisation, certification and evidence engineering, and engineering cybersecurity.
-- [About](https://gamyaa.in/aerosystems/about): Company, leadership and partners.
-- [Contact](https://gamyaa.in/aerosystems/contact): Bangalore, India.
+- [Gamyaa Aero Systems](https://www.gamyaa.in/aerosystems): Engineering Assurance Intelligence for defence, aerospace and space: AEAIP™, with DAQIP™ for manufacturing and AirCert AI™ for certification assurance.
+- [Digital Twin](https://www.gamyaa.in/aerosystems/digital-twin): Physics-based, mathematical-model and data-driven digital twins for aircraft, defence platforms, satellites and launch vehicles, each traceable to the requirements, configuration and test evidence behind its predictions. Status: Research.
+- [AEAIP™](https://www.gamyaa.in/aerosystems/aeaip): Aerospace Engineering Assurance Intelligence Platform connecting requirements, configuration, evidence, verification and readiness, starting with satellites and spacecraft. Status: Research & Architecture.
+- [DAQIP™](https://www.gamyaa.in/aerosystems/daqip): Defence Aerospace Quality Intelligence Platform for drawings, First Article Inspection (AS9102), inspection, supplier quality and manufacturing evidence. Status: In Development.
+- [AirCert AI™](https://www.gamyaa.in/aerosystems/aircert-ai): Certification assurance for certification basis, compliance planning, verification and traceable certification evidence. Status: Planned.
+- [Research](https://www.gamyaa.in/aerosystems/research): Engineering assurance research areas, each with its current maturity.
+- [Solutions](https://www.gamyaa.in/aerosystems/solutions): First Article Inspection, inspection, manufacturing and supplier quality, airworthiness, certification evidence and engineering assurance.
+- [Services](https://www.gamyaa.in/aerosystems/services): Engineering assurance advisory, FAI / AS9102 digitalisation, certification and evidence engineering, and engineering cybersecurity.
+- [About](https://www.gamyaa.in/aerosystems/about): Company, leadership and partners.
+- [Contact](https://www.gamyaa.in/aerosystems/contact): Bangalore, India.
 
 ## Gamyaa Space Engineering
 
-- [Gamyaa Space Engineering](https://gamyaa.in/#space-engineering): Engineering the Next Frontier. Space research, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.
+- [Gamyaa Space Engineering](https://www.gamyaa.in/#space-engineering): Engineering the Next Frontier. Space research, satellite engineering, physics-driven digital twins, aerospace intelligence and cybersecurity for next-generation space systems.
 - [Space Research](https://aerospace.gamyaa.in/space): Space science, satellite systems, human spaceflight, rocket engineering and next-generation space technologies.
 - [CubeTwin](https://cubetwin.gamyaa.in/): Physics, mathematics and data-driven digital twins for satellite systems, subsystem engineering, simulation and mission research.
 - [Aerospace AI & Cybersecurity](https://aerospace.gamyaa.in/aerospace): Artificial intelligence, cybersecurity, digital twins and intelligent engineering technologies for secure and resilient aerospace systems.
@@ -32,5 +56,5 @@ Every capability on the site carries a maturity status (Research, Research & Arc
 
 ## Optional
 
-- [Gamyaa Ventures](https://gamyaa.in/ventures): Engineering-led ventures in aerospace, defence, space and advanced manufacturing.
-- [Sitemap](https://gamyaa.in/sitemap.xml)
+- [Gamyaa Ventures](https://www.gamyaa.in/ventures): Engineering-led ventures in aerospace, defence, space and advanced manufacturing.
+- [Sitemap](https://www.gamyaa.in/sitemap.xml)

@@ -5,20 +5,18 @@ const isProd = process.env.NODE_ENV === "production";
 /**
  * AeroSystems canonical host.
  *
- * "path"      (default) → https://gamyaa.in/aerosystems is canonical.
+ * "path"      (default) → https://www.gamyaa.in/aerosystems is canonical.
  *                         aerosystems.gamyaa.in serves the same pages: the bare domain
  *                         opens aerosystems.gamyaa.in/aerosystems, parent-site pages go
- *                         to gamyaa.in, and canonical tags keep gamyaa.in indexed.
- * "subdomain"           → https://aerosystems.gamyaa.in is canonical.
- *                         gamyaa.in/aerosystems/* is redirected to the subdomain and
- *                         the subdomain is served from the /aerosystems route tree.
+ *                         to www.gamyaa.in, and canonical tags keep www.gamyaa.in indexed.
+ * "subdomain"           → serves clean subdomain paths from the /aerosystems tree.
+ *                         Canonicals still point to https://www.gamyaa.in/aerosystems.
  *
  * Must match NEXT_PUBLIC_AEROSYSTEMS_CANONICAL used by src/lib/site.ts.
  */
 const aeroCanonical =
   process.env.NEXT_PUBLIC_AEROSYSTEMS_CANONICAL === "subdomain" ? "subdomain" : "path";
 const AERO_HOST = "aerosystems\\.gamyaa\\.in";
-const PARENT_HOST = "(?:www\\.)?gamyaa\\.in";
 
 const csp = [
   "default-src 'self'",
@@ -99,30 +97,34 @@ const nextConfig: NextConfig = {
               destination: "/aerosystems",
               permanent: false,
             },
-            // Parent-site pages live on gamyaa.in.
+            // Parent-site pages live on www.gamyaa.in.
             {
               source: "/:path(ventures|contact|privacy|terms)",
               has: [{ type: "host" as const, value: AERO_HOST }],
-              destination: "https://gamyaa.in/:path",
+              destination: "https://www.gamyaa.in/:path",
               permanent: false,
             },
           ]
-        : [
-            {
-              source: "/aerosystems",
-              has: [{ type: "host" as const, value: PARENT_HOST }],
-              destination: "https://aerosystems.gamyaa.in",
-              permanent: true,
-            },
-            {
-              source: "/aerosystems/:path*",
-              has: [{ type: "host" as const, value: PARENT_HOST }],
-              destination: "https://aerosystems.gamyaa.in/:path*",
-              permanent: true,
-            },
-          ];
+        : [];
 
     return [
+      // Limit host/protocol normalization to the corporate homepage. Functional
+      // subdomains and API requests retain their existing behavior.
+      {
+        source: "/",
+        has: [{ type: "host", value: "gamyaa\\.in" }],
+        destination: "https://www.gamyaa.in/",
+        permanent: true,
+      },
+      {
+        source: "/",
+        has: [
+          { type: "host", value: "www\\.gamyaa\\.in" },
+          { type: "header", key: "x-forwarded-proto", value: "http" },
+        ],
+        destination: "https://www.gamyaa.in/",
+        permanent: true,
+      },
       ...hostRules,
       ...seoEntryRedirects.map(([source, destination]) => ({
         source,

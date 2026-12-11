@@ -6,15 +6,46 @@ import { Container, JsonLd, KeywordLine, SmartLink } from "@/components/ui/primi
 import { RdInitiatives } from "@/components/sections/rd-initiatives";
 import { SPACE_ENGINEERING } from "@/content/space-engineering";
 import { gaAttrs, type AnalyticsEventName } from "@/lib/analytics";
-import { pageMetadata, parentOrganizationLd, spaceEngineeringLd, websiteLd } from "@/lib/seo";
-import { AERO_SUBDOMAIN_ORIGIN, EXTERNAL, parent } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_TITLE, homepageLd, pageMetadata } from "@/lib/seo";
+import { AERO_SUBDOMAIN_ORIGIN, EXTERNAL, parent, PRIMARY_ORIGIN } from "@/lib/site";
 
-export const metadata = pageMetadata({
-  title: "GAMYAA | Aerospace, Defence, Space & Deep Tech",
-  description:
-    "GAMYAA builds and supports engineering technologies across aerospace, defence, space engineering, aircraft health monitoring, manufacturing intelligence and deep tech.",
+const homeMetadata = pageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   href: parent("/"),
+  siteName: "Gamyaa Aero Systems",
 });
+const logoImage = {
+  url: `${PRIMARY_ORIGIN}/brand/gamyaa-logo.png`,
+  alt: "Gamyaa Aero Systems official logo",
+};
+
+export const metadata = {
+  ...homeMetadata,
+  // Keep the existing social card and include the official brand asset.
+  openGraph: {
+    ...homeMetadata.openGraph,
+    images: [
+      { url: `${PRIMARY_ORIGIN}/opengraph-image`, width: 1200, height: 630, alt: "GAMYAA — Aerospace & Defence Engineering Intelligence. Building the Future." },
+      logoImage,
+    ],
+  },
+  twitter: {
+    ...homeMetadata.twitter,
+    images: [`${PRIMARY_ORIGIN}/opengraph-image`, logoImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large" as const,
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
 
 function AeroGlyph() {
   // Launch → ascent → orbit, above the Earth's limb: the rocket on its trajectory (flown
@@ -311,9 +342,7 @@ function SpaceEngineeringCard() {
 export default function HomePage() {
   return (
     <>
-      <JsonLd data={parentOrganizationLd()} />
-      <JsonLd data={spaceEngineeringLd()} />
-      <JsonLd data={websiteLd()} />
+      <JsonLd data={homepageLd()} />
 
       {/* Hero */}
       <section className="relative overflow-hidden" data-ga-section="hero">

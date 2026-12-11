@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SPACE_ENGINEERING, SPACE_ENGINEERING_HREF } from "@/content/space-engineering";
-import { absoluteUrl, aero, AERO_COMPANY, aeroLegalName, BRAND, CONTACT, DESIGNER, parent, PRIMARY_ORIGIN } from "./site";
+import { absoluteUrl, AERO_COMPANY, aeroLegalName, BRAND, CONTACT, DESIGNER, parent, PRIMARY_ORIGIN } from "./site";
 
 type PageMetaInput = {
   /** Full, unique <title>. */
@@ -25,13 +25,13 @@ export function pageMetadata({
   hasOwnOgImage = false,
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(href);
-  const isAero = href.includes("aerosystems");
-  const isAeaip = isAero && /\/aeaip(\/|$)/.test(href);
+  const isAero = new URL(url).pathname.startsWith("/aerosystems");
+  const isAeaip = isAero && /\/aeaip(\/|$)/.test(url);
   // Section-level fallback image. Segments with their own opengraph-image file
   // (AEAIP, DAQIP, AirCert AI, Ventures) override this automatically; AEAIP
   // knowledge pages reuse the AEAIP image.
   const image = {
-    url: isAeaip ? "/aerosystems/aeaip/opengraph-image" : isAero ? "/aerosystems/opengraph-image" : "/opengraph-image",
+    url: absoluteUrl(isAeaip ? "/aerosystems/aeaip/opengraph-image" : isAero ? "/aerosystems/opengraph-image" : "/opengraph-image"),
     width: 1200,
     height: 630,
     alt: isAeaip
@@ -74,25 +74,34 @@ export const ENGINEERING_ASSURANCE_DEFINITION =
   "Gamyaa Aero Systems builds Engineering Assurance Intelligence for defence, aerospace and space programmes — connecting requirements, configuration, evidence, verification and readiness decisions, with human authority at every approval.";
 
 export const ORG_ID = `${PRIMARY_ORIGIN}/#organization`;
-export const AERO_ORG_ID = `${absoluteUrl(aero())}#organization`;
+export const AERO_ORG_ID = ORG_ID;
 export const WEBSITE_ID = `${PRIMARY_ORIGIN}/#website`;
 export const SPACE_ENGINEERING_ID = `${PRIMARY_ORIGIN}/#space-engineering`;
 
 const LOGO = `${PRIMARY_ORIGIN}/brand/gamyaa-logo.png`;
 
-export function parentOrganizationLd() {
+export const HOME_TITLE = "Gamyaa Aero Systems | Aerospace, Defence & Space Engineering";
+export const HOME_DESCRIPTION =
+  "Gamyaa Aero Systems is a Bengaluru-based aerospace, defence and space engineering company focused on Engineering Assurance Intelligence, Satellite Engineering, Digital Twins, Aerospace AI and Cybersecurity.";
+
+export function homepageLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": ORG_ID,
-    name: BRAND.parent,
-    url: PRIMARY_ORIGIN,
-    logo: LOGO,
-    description:
-      "GAMYAA builds and supports engineering technologies across aerospace, defence, space engineering, manufacturing intelligence and deep tech.",
-    subOrganization: [{ "@id": AERO_ORG_ID }],
-    // A division of GAMYAA, not a separate company.
-    department: [{ "@id": SPACE_ENGINEERING_ID }],
+    "@graph": [
+      aeroOrganizationLd(),
+      websiteLd(),
+      {
+        "@type": "WebPage",
+        "@id": `${PRIMARY_ORIGIN}/#webpage`,
+        url: `${PRIMARY_ORIGIN}/`,
+        name: HOME_TITLE,
+        description: HOME_DESCRIPTION,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORG_ID },
+        inLanguage: "en-IN",
+      },
+      spaceEngineeringLd(),
+    ],
   };
 }
 
@@ -131,8 +140,9 @@ export function websiteLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": WEBSITE_ID,
-    name: BRAND.parent,
-    url: PRIMARY_ORIGIN,
+    name: BRAND.aero,
+    alternateName: [BRAND.parent, "Gamyaa AeroSystems"],
+    url: `${PRIMARY_ORIGIN}/`,
     publisher: { "@id": ORG_ID },
     inLanguage: "en-IN",
   };
@@ -144,6 +154,7 @@ export function aeroOrganizationLd() {
     "@type": "Organization",
     "@id": AERO_ORG_ID,
     name: BRAND.aero,
+    alternateName: [BRAND.parent, "Gamyaa AeroSystems"],
     legalName: BRAND.aeroIncorporated ? aeroLegalName : undefined,
     foundingDate: BRAND.aeroIncorporated ? AERO_COMPANY.incorporatedOn : undefined,
     identifier: BRAND.aeroIncorporated
@@ -154,14 +165,14 @@ export function aeroOrganizationLd() {
           value: AERO_COMPANY.cin,
         }
       : undefined,
-    url: absoluteUrl(aero()),
+    url: `${PRIMARY_ORIGIN}/`,
     logo: LOGO,
-    description: ENGINEERING_ASSURANCE_DEFINITION,
+    description: HOME_DESCRIPTION,
     slogan: "Engineering Assurance Intelligence — Defence · Aerospace · Space",
-    parentOrganization: { "@id": ORG_ID },
+    department: [{ "@id": SPACE_ENGINEERING_ID }],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Bangalore",
+      addressLocality: "Bengaluru",
       addressRegion: "Karnataka",
       addressCountry: "IN",
     },
@@ -174,6 +185,15 @@ export function aeroOrganizationLd() {
       availableLanguage: ["en"],
     },
     knowsAbout: [
+      "Aerospace Engineering",
+      "Defence Engineering",
+      "Space Engineering",
+      "Satellite Engineering",
+      "CubeSat Digital Twins",
+      "Engineering Assurance Intelligence",
+      "Aerospace Artificial Intelligence",
+      "Aerospace Cybersecurity",
+      "Space Education",
       "Engineering assurance",
       "Spacecraft verification and validation",
       "Engineering review gates",

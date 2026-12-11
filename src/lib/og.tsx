@@ -70,7 +70,7 @@ export async function renderOg({
           src={mark}
           width={300}
           height={247}
-          alt=""
+          alt="Gamyaa Aero Systems logo"
           style={{ position: "absolute", right: 96, top: 170, opacity: 0.9 }}
         />
 

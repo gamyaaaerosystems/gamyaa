@@ -4,10 +4,10 @@
  * All AeroSystems links go through `aero()`, all parent-site links through `parent()`.
  * This lets the AeroSystems experience move to https://aerosystems.gamyaa.in by
  * flipping NEXT_PUBLIC_AEROSYSTEMS_CANONICAL=subdomain (see next.config.ts) without
- * rewriting any page, and keeps exactly one canonical URL per page.
+ * rewriting any page, while canonical URLs always point to www.gamyaa.in.
  */
 
-export const PRIMARY_ORIGIN = "https://gamyaa.in";
+export const PRIMARY_ORIGIN = "https://www.gamyaa.in";
 export const AERO_SUBDOMAIN_ORIGIN = "https://aerosystems.gamyaa.in";
 export const AERO_BASE_PATH = "/aerosystems";
 
@@ -43,9 +43,19 @@ export const PARENT_HOME = PRIMARY_ORIGIN;
 
 /** Absolute canonical URL for an href produced by aero() or parent(). */
 export function absoluteUrl(href: string): string {
-  const url = href.startsWith("http") ? href : `${PRIMARY_ORIGIN}${href === "/" ? "" : href}`;
-  // Canonical URLs never carry a trailing slash (except the bare origin).
-  return url.replace(/(?<!:\/)\/$/, "") || PRIMARY_ORIGIN;
+  const url = new URL(href, `${PRIMARY_ORIGIN}/`);
+  if (url.origin === AERO_SUBDOMAIN_ORIGIN) {
+    url.host = new URL(PRIMARY_ORIGIN).host;
+    if (!/^\/aerosystems(?:\/|$)/.test(url.pathname)) {
+      url.pathname = `${AERO_BASE_PATH}${url.pathname}`;
+    }
+  } else if (url.hostname === "gamyaa.in") {
+    url.host = new URL(PRIMARY_ORIGIN).host;
+    url.protocol = "https:";
+  }
+  // Keep the origin's slash and remove trailing slashes only from page paths.
+  if (url.pathname !== "/") url.pathname = url.pathname.replace(/\/+$/, "");
+  return url.toString();
 }
 
 export const BRAND = {
