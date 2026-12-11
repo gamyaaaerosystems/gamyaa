@@ -3,6 +3,7 @@ import type { JSX } from "react";
 import { LogoMark, LogoWord } from "@/components/brand/logo";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 import { Container, JsonLd, KeywordLine, SmartLink } from "@/components/ui/primitives";
+import { RdInitiatives } from "@/components/sections/rd-initiatives";
 import { SPACE_ENGINEERING } from "@/content/space-engineering";
 import { gaAttrs, type AnalyticsEventName } from "@/lib/analytics";
 import { pageMetadata, parentOrganizationLd, spaceEngineeringLd, websiteLd } from "@/lib/seo";
@@ -220,6 +221,9 @@ const titleClass = "text-2xl font-medium tracking-tight text-ink sm:text-[2rem]"
 const subtitleClass = "mt-2 text-[0.9375rem] font-medium text-ink-2";
 const bodyClass = "mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted";
 
+/** Anchors of the folded divisions (03, 04): a link to one opens the R&D initiatives panel. */
+const RD_ANCHORS = ["uflight", "ventures"] as const;
+
 function DivisionLabel({ n }: { n: string }) {
   return (
     <div className="flex items-center justify-between font-mono text-xs text-subtle">
@@ -337,14 +341,15 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Divisions */}
-      <section aria-labelledby="divisions-title" className="pb-16 sm:pb-24" data-ga-section="divisions">
+      {/* Divisions. 01 and 02 are the flagship divisions; 03, 04 and the EV Society initiative
+          fold below them behind the "Explore R&D Initiatives" CTA. */}
+      <section aria-labelledby="divisions-title" className="pb-14 sm:pb-16" data-ga-section="divisions">
         <Container>
           <h2 id="divisions-title" className="sr-only">
             GAMYAA businesses
           </h2>
-          {/* 01 AeroSystems · 02 Space Engineering · 03 UFlight™ · 04 Ventures, one full-width row each.
-              The ids are the homepage section anchors (/#space-engineering etc.). */}
+          {/* 01 Aero Systems · 02 Space Engineering here, 03 UFlight™ · 04 Ventures in the panel below;
+              one full-width row each. The ids are the homepage section anchors (/#space-engineering etc.). */}
           <ul className="grid gap-4 lg:gap-6">
             <li id="aerosystems">
               <LinkDivisionCard d={AEROSYSTEMS} />
@@ -352,85 +357,91 @@ export default function HomePage() {
             <li id={SPACE_ENGINEERING.anchor}>
               <SpaceEngineeringCard />
             </li>
-            {/* Division 03: text left, HUMS visual right from md; on phones the visual sits on top.
-                External: opens uflight.in. */}
-            <li id="uflight">
-              {/* Two destinations, so the card is not itself a link (links cannot nest): the primary
-                  CTA stretches over the whole card; the secondary CTA sits above it. */}
-              <div className="card ticks group relative flex h-full flex-col p-6 transition-colors hover:border-line-strong has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-2 has-[[data-card-link]:focus-visible]:outline-[var(--focus)] sm:p-10">
-                <DivisionLabel n={UFLIGHT.n} />
-                <div className="mt-8 grid gap-8 sm:mt-10 md:grid-cols-12 md:items-center md:gap-10">
-                  <div className="w-full max-w-[17rem] md:order-last md:col-span-5 md:max-w-[28rem] md:justify-self-end">
-                    <UFlightGlyph />
-                  </div>
-                  <div className="flex flex-col md:col-span-7">
-                    <h3 className={titleClass}>{UFLIGHT.title}</h3>
-                    <p className={subtitleClass}>{UFLIGHT.subtitle}</p>
-                    <p className={bodyClass}>{UFLIGHT.body}</p>
-                    <KeywordLine items={UFLIGHT.keywords} className="mt-6" />
-                    <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-1">
-                      <a
-                        href={UFLIGHT.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-card-link
-                        data-ga-label="uflight"
-                        {...gaAttrs("division_card_click", { cta_label: UFLIGHT.cta, division: "uflight" })}
-                        className="group/uflight inline-flex min-h-11 items-center gap-2 font-medium text-ink after:absolute after:inset-0 focus-visible:outline-none"
-                      >
-                        {UFLIGHT.cta}
-                        <ArrowUpRight className="transition-transform group-hover/uflight:-translate-y-0.5 group-hover/uflight:translate-x-0.5" />
-                        <span className="sr-only">(opens the UFlight website in a new tab)</span>
-                      </a>
-                      <a
-                        href={UFLIGHT.secondary.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-ga-label="uflight_cybersecurity"
-                        {...gaAttrs("division_card_click", { cta_label: UFLIGHT.secondary.cta, division: "uflight" })}
-                        className="group/cyber relative z-10 inline-flex min-h-11 items-center gap-2 font-medium text-ink"
-                      >
-                        {UFLIGHT.secondary.cta}
-                        <ArrowUpRight className="transition-transform group-hover/cyber:-translate-y-0.5 group-hover/cyber:translate-x-0.5" />
-                        <span className="sr-only">(opens the UFlight cybersecurity and digital twin website in a new tab)</span>
-                      </a>
+          </ul>
+        </Container>
+        <RdInitiatives anchors={RD_ANCHORS}>
+          <Container>
+            <ul className="grid gap-4 pt-8 sm:pt-10 lg:gap-6">
+              {/* Division 03: text left, HUMS visual right from md; on phones the visual sits on top.
+                  External: opens uflight.in. */}
+              <li id="uflight">
+                {/* Two destinations, so the card is not itself a link (links cannot nest): the primary
+                    CTA stretches over the whole card; the secondary CTA sits above it. */}
+                <div className="card ticks group relative flex h-full flex-col p-6 transition-colors hover:border-line-strong has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-2 has-[[data-card-link]:focus-visible]:outline-[var(--focus)] sm:p-10">
+                  <DivisionLabel n={UFLIGHT.n} />
+                  <div className="mt-8 grid gap-8 sm:mt-10 md:grid-cols-12 md:items-center md:gap-10">
+                    <div className="w-full max-w-[17rem] md:order-last md:col-span-5 md:max-w-[28rem] md:justify-self-end">
+                      <UFlightGlyph />
+                    </div>
+                    <div className="flex flex-col md:col-span-7">
+                      <h3 className={titleClass}>{UFLIGHT.title}</h3>
+                      <p className={subtitleClass}>{UFLIGHT.subtitle}</p>
+                      <p className={bodyClass}>{UFLIGHT.body}</p>
+                      <KeywordLine items={UFLIGHT.keywords} className="mt-6" />
+                      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-1">
+                        <a
+                          href={UFLIGHT.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-card-link
+                          data-ga-label="uflight"
+                          {...gaAttrs("division_card_click", { cta_label: UFLIGHT.cta, division: "uflight" })}
+                          className="group/uflight inline-flex min-h-11 items-center gap-2 font-medium text-ink after:absolute after:inset-0 focus-visible:outline-none"
+                        >
+                          {UFLIGHT.cta}
+                          <ArrowUpRight className="transition-transform group-hover/uflight:-translate-y-0.5 group-hover/uflight:translate-x-0.5" />
+                          <span className="sr-only">(opens the UFlight website in a new tab)</span>
+                        </a>
+                        <a
+                          href={UFLIGHT.secondary.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-ga-label="uflight_cybersecurity"
+                          {...gaAttrs("division_card_click", { cta_label: UFLIGHT.secondary.cta, division: "uflight" })}
+                          className="group/cyber relative z-10 inline-flex min-h-11 items-center gap-2 font-medium text-ink"
+                        >
+                          {UFLIGHT.secondary.cta}
+                          <ArrowUpRight className="transition-transform group-hover/cyber:-translate-y-0.5 group-hover/cyber:translate-x-0.5" />
+                          <span className="sr-only">(opens the UFlight cybersecurity and digital twin website in a new tab)</span>
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
+              </li>
+              <li id="ventures">
+                <LinkDivisionCard d={VENTURES} />
+              </li>
+            </ul>
+          </Container>
+          {/* EV Society — secondary ecosystem initiative. Its bottom padding is the divisions
+              section's, so the space above the footer is the same open or closed. */}
+          <section aria-labelledby="ev-title" className="mt-16 border-t border-line pt-14 sm:mt-24 sm:pt-16" data-ga-section="ev_society">
+            <Container className="grid items-end gap-6 md:grid-cols-12">
+              <div className="md:col-span-8">
+                <p className="eyebrow mb-3">Ecosystem initiative</p>
+                <h2 id="ev-title" className="text-xl font-medium tracking-tight text-ink sm:text-2xl">
+                  EV Society™ Initiatives
+                </h2>
+                <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-2">
+                  Supporting engineering education, research, innovation and industry collaboration across mobility,
+                  aerospace, defence and advanced engineering ecosystems.
+                </p>
               </div>
-            </li>
-            <li id="ventures">
-              <LinkDivisionCard d={VENTURES} />
-            </li>
-          </ul>
-        </Container>
-      </section>
-
-      {/* EV Society — secondary ecosystem initiative */}
-      <section aria-labelledby="ev-title" className="border-t border-line py-14 sm:py-16" data-ga-section="ev_society">
-        <Container className="grid items-end gap-6 md:grid-cols-12">
-          <div className="md:col-span-8">
-            <p className="eyebrow mb-3">Ecosystem initiative</p>
-            <h2 id="ev-title" className="text-xl font-medium tracking-tight text-ink sm:text-2xl">
-              EV Society™ Initiatives
-            </h2>
-            <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-2">
-              Supporting engineering education, research, innovation and industry collaboration across mobility,
-              aerospace, defence and advanced engineering ecosystems.
-            </p>
-          </div>
-          <div className="md:col-span-4 md:text-right">
-            <SmartLink
-              href={EXTERNAL.evSociety}
-              label="Explore EV Society"
-              ga={{ event: "partner_click", params: { partner_name: "EV Society", destination: EXTERNAL.evSociety } }}
-              className="link-arrow"
-            >
-              <span>Explore EV Society™</span>
-              <ArrowUpRight className="arrow" />
-            </SmartLink>
-          </div>
-        </Container>
+              <div className="md:col-span-4 md:text-right">
+                <SmartLink
+                  href={EXTERNAL.evSociety}
+                  label="Explore EV Society"
+                  ga={{ event: "partner_click", params: { partner_name: "EV Society", destination: EXTERNAL.evSociety } }}
+                  className="link-arrow"
+                >
+                  <span>Explore EV Society™</span>
+                  <ArrowUpRight className="arrow" />
+                </SmartLink>
+              </div>
+            </Container>
+          </section>
+        </RdInitiatives>
       </section>
     </>
   );
